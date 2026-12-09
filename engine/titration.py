@@ -89,6 +89,11 @@ def _classify_pool(
             "ARTIFACT-POLLUTED",
             f"CoinGecko is_anomalous flagged {anomalous_trade_pct:.1f}% of swaps (${anomalous_volume_pct:.1f}% of volume).",
         )
+    if recycled_volume_pct >= 75.0:
+        return (
+            "CONCENTRATED-CHURN",
+            f"Extreme two-way churn ({recycled_volume_pct:.1f}% of volume recycled symmetrically across {unique_wallets} wallets).",
+        )
     if (unique_wallets <= 35 or top5_wallet_share_pct >= 60.0) and recycled_volume_pct >= 55.0:
         return (
             "CONCENTRATED-CHURN",

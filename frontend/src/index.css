@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-ink: #14171F;
+  --color-muted: #525866;
+  --color-rule: #E3E1DA;
+  --color-cobalt: #1D4ED8;
+  --color-crimson: #B91C1C;
+  --color-teal: #0F766E;
+  --font-serif: "Newsreader", Georgia, Cambria, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  select {
+    cursor: pointer;
+  }
+}
+
+/* Native <dialog closedby="any"> backdrop (Modern Web Guidance) */
+dialog::backdrop {
+  background-color: rgba(20, 23, 31, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+/* Responsive Semantic Tables with Sticky Headers & Container Query Stacking */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(580px, 75vh);
+  container-type: inline-size;
+}
+
+.titrate-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.titrate-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: #F4F2EC;
+}
+
+.titrate-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: #FFFFFF;
+}
+
+@container (width < 640px) {
+  .titrate-table,
+  .titrate-table thead,
+  .titrate-table tbody,
+  .titrate-table tr,
+  .titrate-table th,
+  .titrate-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .titrate-table thead {
+    display: none;
+  }
+
+  .titrate-table tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid #E3E1DA;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: #FFFFFF;
+  }
+
+  .titrate-table tbody th {
+    position: static;
+    padding-block-end: 0.35rem;
+    border-bottom: 1px solid #F0EEE8;
+  }
+
+  .titrate-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 0.3rem;
+    border-bottom: none;
+  }
+
+  .titrate-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #525866;
+  }
+}

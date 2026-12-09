@@ -21,9 +21,9 @@
     "median_unique_wallets": 58,
     "avg_authenticity_score": 37.0,
     "verdict_counts": {
-      "BROAD-ORGANIC": 7,
-      "CONCENTRATED-FLOW": 19,
-      "CONCENTRATED-CHURN": 38,
+      "BROAD-ORGANIC": 6,
+      "CONCENTRATED-FLOW": 16,
+      "CONCENTRATED-CHURN": 42,
       "ARTIFACT-POLLUTED": 1,
       "INCOMPLETE": 0
     },
@@ -106,11 +106,11 @@
       "avg_top5_share_pct": 59.66,
       "avg_anomalous_trade_pct": 4.18,
       "avg_authenticity_score": 39.5,
-      "concentrated_pool_pct": 87.5,
+      "concentrated_pool_pct": 91.7,
       "verdict_counts": {
-        "BROAD-ORGANIC": 3,
-        "CONCENTRATED-FLOW": 9,
-        "CONCENTRATED-CHURN": 11,
+        "BROAD-ORGANIC": 2,
+        "CONCENTRATED-FLOW": 6,
+        "CONCENTRATED-CHURN": 15,
         "ARTIFACT-POLLUTED": 1,
         "INCOMPLETE": 0
       }
@@ -1035,8 +1035,8 @@
       "net_flow_pct": 0.78,
       "two_way_wallet_count": 10,
       "authenticity_score": 28.9,
-      "verdict": "CONCENTRATED-FLOW",
-      "verdict_reason": "Flow is concentrated across 90 wallets (Top 5 account for 58.5% of volume).",
+      "verdict": "CONCENTRATED-CHURN",
+      "verdict_reason": "Extreme two-way churn (99.2% of volume recycled symmetrically across 90 wallets).",
       "top_wallets": [
         {
           "wallet": "HLDWZDHwvV67isL16VUYCD6Muw1HtKZbRvJ3Pib81QCN",
@@ -1129,7 +1129,7 @@
       "two_way_wallet_count": 20,
       "authenticity_score": 40.3,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "21 wallets in 300 swaps (Top 5 hold 34.0%), with 99.6% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.6% of volume recycled symmetrically across 21 wallets).",
       "top_wallets": [
         {
           "wallet": "3d4JGoRE77mAX5ktKFFtgvjFLFmBCFJay8JSoHanzEyU",
@@ -1221,8 +1221,8 @@
       "net_flow_pct": 0.3,
       "two_way_wallet_count": 13,
       "authenticity_score": 29.1,
-      "verdict": "CONCENTRATED-FLOW",
-      "verdict_reason": "Flow is concentrated across 116 wallets (Top 5 account for 56.7% of volume).",
+      "verdict": "CONCENTRATED-CHURN",
+      "verdict_reason": "Extreme two-way churn (99.7% of volume recycled symmetrically across 116 wallets).",
       "top_wallets": [
         {
           "wallet": "Fo6wEb62KqUPkrmvTaNHdmjYTNRoN4gyeQTdEyXj35gJ",
@@ -1424,7 +1424,7 @@
       "two_way_wallet_count": 20,
       "authenticity_score": 41.7,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "21 wallets in 300 swaps (Top 5 hold 30.0%), with 99.6% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.6% of volume recycled symmetrically across 21 wallets).",
       "top_wallets": [
         {
           "wallet": "9WHsxjuyGtJKb367jzbMRTupbJazwbuTQuKTfQPmYzhJ",
@@ -1517,7 +1517,7 @@
       "two_way_wallet_count": 3,
       "authenticity_score": 18.2,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "233 wallets in 300 swaps (Top 5 hold 100.0%), with 99.2% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.2% of volume recycled symmetrically across 233 wallets).",
       "top_wallets": [
         {
           "wallet": "2RNMzg9ZdKhhXaXjFck3vEKLvViGbz4qfpafkkuBw5AG",
@@ -1626,7 +1626,7 @@
       "two_way_wallet_count": 20,
       "authenticity_score": 41.9,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "24 wallets in 300 swaps (Top 5 hold 28.9%), with 99.5% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.5% of volume recycled symmetrically across 24 wallets).",
       "top_wallets": [
         {
           "wallet": "M5mXFPJwJxCjWgxNCCoS2wKxJw1h4hXxjAixARUxhEK",
@@ -1719,7 +1719,7 @@
       "two_way_wallet_count": 10,
       "authenticity_score": 29.8,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "11 wallets in 300 swaps (Top 5 hold 53.0%), with 99.5% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.5% of volume recycled symmetrically across 11 wallets).",
       "top_wallets": [
         {
           "wallet": "5GEqksvxB7T6Y35eRjZzUzrpDT2ptKXQjJGgx7vhEBqY",
@@ -1812,7 +1812,7 @@
       "two_way_wallet_count": 9,
       "authenticity_score": 26.3,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "9 wallets in 300 swaps (Top 5 hold 67.7%), with 99.3% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.3% of volume recycled symmetrically across 9 wallets).",
       "top_wallets": [
         {
           "wallet": "3L8iLKnVr8229J8CfqoKYde8H3TeUJuMnZr45UZSKKXW",
@@ -1905,7 +1905,7 @@
       "two_way_wallet_count": 10,
       "authenticity_score": 29.6,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "13 wallets in 300 swaps (Top 5 hold 54.5%), with 99.4% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.4% of volume recycled symmetrically across 13 wallets).",
       "top_wallets": [
         {
           "wallet": "2RgYFC3Tr2KGfPTW6fHw9hDTn8xL9HJxTJ14edh638xj",
@@ -1998,7 +1998,7 @@
       "two_way_wallet_count": 20,
       "authenticity_score": 41.5,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "21 wallets in 300 swaps (Top 5 hold 30.4%), with 99.7% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.7% of volume recycled symmetrically across 21 wallets).",
       "top_wallets": [
         {
           "wallet": "3d4JGoRE77mAX5ktKFFtgvjFLFmBCFJay8JSoHanzEyU",
@@ -2091,7 +2091,7 @@
       "two_way_wallet_count": 5,
       "authenticity_score": 20.0,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "6 wallets in 300 swaps (Top 5 hold 100.0%), with 99.7% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.7% of volume recycled symmetrically across 6 wallets).",
       "top_wallets": [
         {
           "wallet": "FkTS994xMJSfVwY7h2gEPqqFNgm55K2pXUb9h1qMRrFQ",
@@ -2199,8 +2199,8 @@
       "net_flow_pct": 0.23,
       "two_way_wallet_count": 10,
       "authenticity_score": 29.8,
-      "verdict": "CONCENTRATED-FLOW",
-      "verdict_reason": "Flow is concentrated across 95 wallets (Top 5 account for 52.0% of volume).",
+      "verdict": "CONCENTRATED-CHURN",
+      "verdict_reason": "Extreme two-way churn (99.8% of volume recycled symmetrically across 95 wallets).",
       "top_wallets": [
         {
           "wallet": "2S5iApfMpLibbZr8cjSCFotqG1XSxT5Ft1LL5UWdVAwF",
@@ -2293,7 +2293,7 @@
       "two_way_wallet_count": 5,
       "authenticity_score": 20.1,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "6 wallets in 300 swaps (Top 5 hold 100.0%), with 99.5% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.5% of volume recycled symmetrically across 6 wallets).",
       "top_wallets": [
         {
           "wallet": "FUgWnuCfLPpqBemW1D7UhHtRgPiajowkUdbbvN6BuMg4",
@@ -2401,8 +2401,8 @@
       "net_flow_pct": 0.38,
       "two_way_wallet_count": 16,
       "authenticity_score": 36.5,
-      "verdict": "BROAD-ORGANIC",
-      "verdict_reason": "Broadly distributed across 75 wallets (Top 5 share 39.2%, 99.6% two-way churn).",
+      "verdict": "CONCENTRATED-CHURN",
+      "verdict_reason": "Extreme two-way churn (99.6% of volume recycled symmetrically across 75 wallets).",
       "top_wallets": [
         {
           "wallet": "5yM7ZW7hkVcafuiKyWHZUxb3j3bnVfXoAQ26xz4NkYnU",
@@ -2495,7 +2495,7 @@
       "two_way_wallet_count": 19,
       "authenticity_score": 40.2,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "20 wallets in 300 swaps (Top 5 hold 32.5%), with 99.7% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.7% of volume recycled symmetrically across 20 wallets).",
       "top_wallets": [
         {
           "wallet": "FguL6x7e8V9bcF9yY9Z1kDibaXntbTVcCNvEyP3RhRM2",
@@ -2588,7 +2588,7 @@
       "two_way_wallet_count": 4,
       "authenticity_score": 23.2,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "46 wallets in 300 swaps (Top 5 hold 98.4%), with 82.0% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (82.0% of volume recycled symmetrically across 46 wallets).",
       "top_wallets": [
         {
           "wallet": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
@@ -2883,7 +2883,7 @@
       "two_way_wallet_count": 2,
       "authenticity_score": 16.1,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "5 wallets in 70 swaps (Top 5 hold 100.0%), with 99.8% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.8% of volume recycled symmetrically across 5 wallets).",
       "top_wallets": [
         {
           "wallet": "3Hg1hqhKaJu1CTSE43e6gnbbVsxgJU7KDtN7BoE7xDT1",
@@ -3364,7 +3364,7 @@
       "two_way_wallet_count": 3,
       "authenticity_score": 16.4,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "18 wallets in 92 swaps (Top 5 hold 100.0%), with 99.7% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.7% of volume recycled symmetrically across 18 wallets).",
       "top_wallets": [
         {
           "wallet": "3Hg1hqhKaJu1CTSE43e6gnbbVsxgJU7KDtN7BoE7xDT1",
@@ -3457,7 +3457,7 @@
       "two_way_wallet_count": 24,
       "authenticity_score": 17.2,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "84 wallets in 300 swaps (Top 5 hold 98.5%), with 97.4% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (97.4% of volume recycled symmetrically across 84 wallets).",
       "top_wallets": [
         {
           "wallet": "F4fLUTPav6eAp1H5dRGeSBUdiRiiuutMN7Bt9DjVZL6k",
@@ -3659,7 +3659,7 @@
       "two_way_wallet_count": 2,
       "authenticity_score": 16.1,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "4 wallets in 33 swaps (Top 5 hold 100.0%), with 99.7% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.7% of volume recycled symmetrically across 4 wallets).",
       "top_wallets": [
         {
           "wallet": "3Hg1hqhKaJu1CTSE43e6gnbbVsxgJU7KDtN7BoE7xDT1",
@@ -3945,7 +3945,7 @@
       "two_way_wallet_count": 2,
       "authenticity_score": 16.3,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "12 wallets in 62 swaps (Top 5 hold 100.0%), with 100.0% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (100.0% of volume recycled symmetrically across 12 wallets).",
       "top_wallets": [
         {
           "wallet": "3Hg1hqhKaJu1CTSE43e6gnbbVsxgJU7KDtN7BoE7xDT1",
@@ -4038,7 +4038,7 @@
       "two_way_wallet_count": 2,
       "authenticity_score": 16.2,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "4 wallets in 23 swaps (Top 5 hold 100.0%), with 99.6% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.6% of volume recycled symmetrically across 4 wallets).",
       "top_wallets": [
         {
           "wallet": "3Hg1hqhKaJu1CTSE43e6gnbbVsxgJU7KDtN7BoE7xDT1",
@@ -4231,7 +4231,7 @@
       "two_way_wallet_count": 2,
       "authenticity_score": 16.2,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "3 wallets in 36 swaps (Top 5 hold 100.0%), with 99.5% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (99.5% of volume recycled symmetrically across 3 wallets).",
       "top_wallets": [
         {
           "wallet": "3Hg1hqhKaJu1CTSE43e6gnbbVsxgJU7KDtN7BoE7xDT1",
@@ -4399,7 +4399,7 @@
       "two_way_wallet_count": 3,
       "authenticity_score": 16.5,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "9 wallets in 43 swaps (Top 5 hold 100.0%), with 100.0% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (100.0% of volume recycled symmetrically across 9 wallets).",
       "top_wallets": [
         {
           "wallet": "3Hg1hqhKaJu1CTSE43e6gnbbVsxgJU7KDtN7BoE7xDT1",
@@ -4678,7 +4678,7 @@
       "two_way_wallet_count": 3,
       "authenticity_score": 16.2,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "13 wallets in 55 swaps (Top 5 hold 100.0%), with 100.0% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (100.0% of volume recycled symmetrically across 13 wallets).",
       "top_wallets": [
         {
           "wallet": "3Hg1hqhKaJu1CTSE43e6gnbbVsxgJU7KDtN7BoE7xDT1",
@@ -5050,7 +5050,7 @@
       "two_way_wallet_count": 41,
       "authenticity_score": 23.4,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "60 wallets in 300 swaps (Top 5 hold 91.0%), with 95.7% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (95.7% of volume recycled symmetrically across 60 wallets).",
       "top_wallets": [
         {
           "wallet": "EpKbgf77ZKP44uxhFe8t3PiMDAmY1ap7qSaigRjWyW8k",
@@ -5345,7 +5345,7 @@
       "two_way_wallet_count": 48,
       "authenticity_score": 26.4,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "61 wallets in 300 swaps (Top 5 hold 82.3%), with 93.1% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (93.1% of volume recycled symmetrically across 61 wallets).",
       "top_wallets": [
         {
           "wallet": "Co8WLAvxipMKyGHvqCWUp2wf5b2o8WVvGpAtt2iVQoMz",
@@ -5454,7 +5454,7 @@
       "two_way_wallet_count": 50,
       "authenticity_score": 28.8,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "55 wallets in 300 swaps (Top 5 hold 64.2%), with 98.2% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (98.2% of volume recycled symmetrically across 55 wallets).",
       "top_wallets": [
         {
           "wallet": "FDCvm8MuG4sy7kj7w2xYepWg2yR6XKrSiQvR3mjRCcgx",
@@ -5640,7 +5640,7 @@
       "two_way_wallet_count": 38,
       "authenticity_score": 22.3,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "56 wallets in 300 swaps (Top 5 hold 92.9%), with 97.5% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (97.5% of volume recycled symmetrically across 56 wallets).",
       "top_wallets": [
         {
           "wallet": "EpKbgf77ZKP44uxhFe8t3PiMDAmY1ap7qSaigRjWyW8k",
@@ -5842,7 +5842,7 @@
       "two_way_wallet_count": 52,
       "authenticity_score": 29.1,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "56 wallets in 300 swaps (Top 5 hold 64.6%), with 97.6% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (97.6% of volume recycled symmetrically across 56 wallets).",
       "top_wallets": [
         {
           "wallet": "FQcSaZpZedFecVkwQybvZN6YoNZnQacMnUq4y5YWHMfC",
@@ -6028,7 +6028,7 @@
       "two_way_wallet_count": 44,
       "authenticity_score": 29.0,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "63 wallets in 300 swaps (Top 5 hold 67.9%), with 96.2% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (96.2% of volume recycled symmetrically across 63 wallets).",
       "top_wallets": [
         {
           "wallet": "2UfZJHAstXfVs8tgJtU5Rgd1wdxvjBYpoyyfUX9jqFhM",
@@ -6121,7 +6121,7 @@
       "two_way_wallet_count": 57,
       "authenticity_score": 31.3,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "76 wallets in 300 swaps (Top 5 hold 66.5%), with 92.4% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (92.4% of volume recycled symmetrically across 76 wallets).",
       "top_wallets": [
         {
           "wallet": "HYWGs1r7oj3mLQtdHpXyfB2iBsr4883wVySkTHaAgvvm",
@@ -6214,7 +6214,7 @@
       "two_way_wallet_count": 52,
       "authenticity_score": 27.7,
       "verdict": "CONCENTRATED-CHURN",
-      "verdict_reason": "56 wallets in 300 swaps (Top 5 hold 69.2%), with 97.4% two-way recycled volume.",
+      "verdict_reason": "Extreme two-way churn (97.4% of volume recycled symmetrically across 56 wallets).",
       "top_wallets": [
         {
           "wallet": "9goJ5dbMbBQBRH6Pgps7i9Ec3synJMH3HvHm9RgEHyuX",

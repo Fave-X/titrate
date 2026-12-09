@@ -77,6 +77,16 @@ class TitrationEngineTests(unittest.TestCase):
         self.assertEqual(res["verdict"], "CONCENTRATED-FLOW")
         self.assertEqual(res["recycled_volume_pct"], 0.0)
 
+    def test_multi_wallet_extreme_churn_classified_as_churn(self) -> None:
+        # 60 wallets each doing equal $100 buy + $100 sell -> 100% recycled must never be BROAD-ORGANIC
+        rows = []
+        for i in range(60):
+            rows.append((f"MW_{i:03d}", "buy", 100.0, False))
+            rows.append((f"MW_{i:03d}", "sell", 100.0, False))
+        res = titrate_pool(_make_pool_meta("PoolMultiChurn", "pumpswap"), _make_trades(rows))
+        self.assertEqual(res["verdict"], "CONCENTRATED-CHURN")
+        self.assertEqual(res["recycled_volume_pct"], 100.0)
+
     def test_artifact_polluted_takes_precedence(self) -> None:
         rows = [(f"W_{i}", "buy", 10.0, i < 8) for i in range(25)]  # 32% anomalous
         res = titrate_pool(_make_pool_meta("PoolAno", "pumpswap"), _make_trades(rows))
