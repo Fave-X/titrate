@@ -2,6 +2,10 @@
 """Offline cryptographic & deterministic verifier for Titrate census bundles.
 
 Zero network calls, zero API keys.
+Verifies:
+  1. SHA-256 hash of every raw CoinGecko & Solana RPC receipt
+  2. Row-by-row deterministic recomputation of all pools, venue leaderboard, and headline metrics
+  3. RFC 8032 Ed25519 signature attestation over canonical bundle metrics + receipt hashes
 Usage:
     python verify_census.py snapshots/full/census.full.json
 """
@@ -13,6 +17,7 @@ import pathlib
 import sys
 from typing import Any
 
+from engine.ed25519 import build_census_signing_payload, verify as ed25519_verify
 from engine.solana_rpc import parse_rpc_transaction
 from engine.titration import build_venue_leaderboard, compute_headline_metrics, titrate_pool
 
@@ -29,7 +34,7 @@ def _locate_pool_meta(raw_payload: dict[str, Any], pool_address: str) -> dict[st
 
 
 def verify_bundle(bundle: dict[str, Any]) -> tuple[bool, list[str], dict[str, Any]]:
-    """Verify every SHA-256 receipt hash and recompute all metrics deterministically."""
+    """Verify every SHA-256 receipt hash, Ed25519 signature, and deterministic metrics."""
     errors: list[str] = []
     receipts: list[dict[str, Any]] = bundle.get("receipts") or []
     raw_inputs: dict[str, str] = bundle.get("raw_inputs") or {}
@@ -64,6 +69,33 @@ def verify_bundle(bundle: dict[str, Any]) -> tuple[bool, list[str], dict[str, An
 
     recomputed_pools: list[dict[str, Any]] = []
     pools_matched = 0
+
+    compare_keys = [
+        "pool_address",
+        "pool_dex",
+        "h24_volume_usd",
+        "reserve_usd",
+        "turnover_24h",
+        "sampled_trades",
+        "sampled_volume_usd",
+        "anomalous_trade_count",
+        "anomalous_trade_pct",
+        "anomalous_volume_pct",
+        "unique_wallets",
+        "top5_wallet_share_pct",
+        "hhi",
+        "effective_traders",
+        "recycled_volume_usd",
+        "recycled_volume_pct",
+        "mean_wallet_churn_pct",
+        "net_flow_pct",
+        "non_organic_volume_usd",
+        "non_organic_volume_pct",
+        "adjusted_h24_volume_usd",
+        "authenticity_score",
+        "verdict",
+        "rpc_checks",
+    ]
 
     for sp in stored_pools:
         refs = sp.get("source_refs") or {}
@@ -108,28 +140,6 @@ def verify_bundle(bundle: dict[str, Any]) -> tuple[bool, list[str], dict[str, An
         recomputed["source_refs"] = refs
         recomputed_pools.append(recomputed)
 
-        # Strip non-computed display annotations only if needed; here full equality on core fields
-        compare_keys = [
-            "pool_address",
-            "pool_dex",
-            "h24_volume_usd",
-            "reserve_usd",
-            "sampled_trades",
-            "sampled_volume_usd",
-            "anomalous_trade_count",
-            "anomalous_trade_pct",
-            "anomalous_volume_pct",
-            "unique_wallets",
-            "top5_wallet_share_pct",
-            "hhi",
-            "effective_traders",
-            "recycled_volume_usd",
-            "recycled_volume_pct",
-            "net_flow_pct",
-            "authenticity_score",
-            "verdict",
-            "rpc_checks",
-        ]
         pool_diff = [k for k in compare_keys if recomputed.get(k) != sp.get(k)]
         if pool_diff:
             errors.append(f"Pool {sp.get('pool_address')} recomputation mismatch on fields: {pool_diff}")
@@ -144,11 +154,32 @@ def verify_bundle(bundle: dict[str, Any]) -> tuple[bool, list[str], dict[str, An
     if re_hl != (bundle.get("headline_metrics") or {}):
         errors.append("headline_metrics mismatch against deterministic recomputation.")
 
+    # 3. Verify Ed25519 attestation over canonical bundle metrics + receipt hashes
+    att = bundle.get("ed25519_attestation")
+    ed25519_ok = False
+    if not isinstance(att, dict):
+        errors.append("Missing ed25519_attestation in bundle.")
+    else:
+        try:
+            pk = bytes.fromhex(str(att.get("public_key_hex") or ""))
+            sig = bytes.fromhex(str(att.get("signature_hex") or ""))
+            payload_bytes = build_census_signing_payload(bundle)
+            actual_payload_sha = hashlib.sha256(payload_bytes).hexdigest()
+            if actual_payload_sha != str(att.get("payload_sha256") or ""):
+                errors.append("Ed25519 payload_sha256 mismatch.")
+            elif not ed25519_verify(payload_bytes, sig, pk):
+                errors.append("Ed25519 signature verification FAILED.")
+            else:
+                ed25519_ok = True
+        except ValueError as exc:
+            errors.append(f"Invalid Ed25519 attestation encoding: {exc}")
+
     summary = {
         "pools_verified": pools_matched,
         "total_pools": len(stored_pools),
         "sha256_matched": sha_matched,
         "total_receipts": len(receipts),
+        "ed25519_verified": ed25519_ok,
         "verdicts": re_hl.get("verdict_counts") or {},
     }
     return len(errors) == 0, errors, summary
@@ -168,7 +199,7 @@ def main() -> int:
         print(
             f"[PASS] pools={summary['pools_verified']}/{summary['total_pools']} verified | "
             f"receipts={summary['sha256_matched']}/{summary['total_receipts']} SHA-256 matched | "
-            f"verdicts={json.dumps(summary['verdicts'])}"
+            f"ed25519=VALID | verdicts={json.dumps(summary['verdicts'])}"
         )
         return 0
     print(f"[FAIL] {len(errs)} verification error(s):")

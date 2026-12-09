@@ -11,10 +11,10 @@ function escXml(s: string): string {
 }
 
 const VERDICT_HEX: Record<Verdict, { bg: string; fg: string; stroke: string }> = {
-  "BROAD-ORGANIC": { bg: "#ECFDF5", fg: "#0F766E", stroke: "#5EEAD4" },
+  "ORGANIC-BROAD": { bg: "#ECFDF5", fg: "#0F766E", stroke: "#5EEAD4" },
   "CONCENTRATED-FLOW": { bg: "#FFFBEB", fg: "#B45309", stroke: "#FCD34D" },
-  "CONCENTRATED-CHURN": { bg: "#FFF1F2", fg: "#B91C1C", stroke: "#FDA4AF" },
-  "ARTIFACT-POLLUTED": { bg: "#F5F3FF", fg: "#6D28D9", stroke: "#C4B5FD" },
+  "HIGH-CHURN-RECYCLED": { bg: "#FFF1F2", fg: "#B91C1C", stroke: "#FDA4AF" },
+  "ANOMALY-POLLUTED": { bg: "#F5F3FF", fg: "#6D28D9", stroke: "#C4B5FD" },
   INCOMPLETE: { bg: "#F1F5F9", fg: "#334155", stroke: "#CBD5E1" },
 };
 
@@ -31,19 +31,27 @@ const LOGO_SVG = `
 export function buildCensusCardSvg(census: CensusBundle): string {
   const hl = census.headline_metrics;
   const topVenues = census.venue_leaderboard.filter((v) => !v.small_sample).slice(0, 5);
-  const stamp = escXml(`${census.generated_at.slice(0, 10)} · ${census.total_receipts} SHA-256 Receipts`);
+  const sigShort = census.ed25519_attestation
+    ? `Ed25519 ${census.ed25519_attestation.signature_hex.slice(0, 10)}…`
+    : "SHA-256 verified";
+  const stamp = escXml(`${census.generated_at.slice(0, 10)} · ${census.total_receipts} SHA-256 · ${sigShort}`);
 
   const venueRows = topVenues
     .map((v, idx) => {
       const y = 305 + idx * 54;
-      const barW = Math.max(12, Math.round((v.avg_recycled_pct / 100) * 320));
-      const barColor = v.avg_recycled_pct >= 75 ? "#B91C1C" : v.avg_recycled_pct >= 55 ? "#D97706" : "#0F766E";
+      const barW = Math.max(12, Math.round((v.non_organic_vwap_pct / 100) * 320));
+      const barColor =
+        v.non_organic_vwap_pct >= 80
+          ? "#B91C1C"
+          : v.non_organic_vwap_pct >= 50
+            ? "#D97706"
+            : "#0F766E";
       return `
         <text x="640" y="${y}" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#14171F">${escXml(v.pool_dex)}</text>
-        <text x="640" y="${y + 20}" font-family="Consolas, monospace" font-size="13" fill="#525866">${v.pool_count} pools · med ${v.median_unique_wallets} wallets</text>
+        <text x="640" y="${y + 20}" font-family="Consolas, monospace" font-size="13" fill="#525866">${v.pool_count} pools · med ${v.median_unique_wallets}w · ${escXml(fmtCompactUsd(v.adjusted_h24_volume_usd))} adj</text>
         <rect x="815" y="${y - 14}" width="320" height="14" rx="7" fill="#EAE8E1" />
         <rect x="815" y="${y - 14}" width="${barW}" height="14" rx="7" fill="${barColor}" />
-        <text x="1142" y="${y - 2}" text-anchor="end" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="${barColor}">${v.avg_recycled_pct.toFixed(1)}%</text>
+        <text x="1142" y="${y - 2}" text-anchor="end" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="${barColor}">${v.non_organic_vwap_pct.toFixed(1)}%</text>
       `;
     })
     .join("");
@@ -69,38 +77,38 @@ export function buildCensusCardSvg(census: CensusBundle): string {
   <line x1="56" y1="108" x2="1144" y2="108" stroke="#EAE8E1" stroke-width="1.5" />
 
   <!-- Left Headline Finding -->
-  <text x="56" y="210" font-family="Consolas, monospace" font-size="82" font-weight="800" fill="#B91C1C">${hl.recycled_volume_share_pct.toFixed(1)}%</text>
-  <text x="56" y="256" font-family="Georgia, serif" font-size="31" font-weight="700" fill="#14171F">of sampled long-tail volume is</text>
-  <text x="56" y="294" font-family="Georgia, serif" font-size="31" font-weight="700" fill="#14171F">two-way same-wallet churn.</text>
-  <text x="56" y="336" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#525866">Across ${hl.scored_pools} Solana pools reporting ${escXml(fmtCompactUsd(hl.total_reported_h24_volume_usd))} 24h volume.</text>
+  <text x="56" y="206" font-family="Consolas, monospace" font-size="80" font-weight="800" fill="#B91C1C">${hl.non_organic_volume_share_pct.toFixed(1)}%</text>
+  <text x="56" y="252" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#14171F">of Solana long-tail volume is</text>
+  <text x="56" y="288" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#14171F">non-organic data-signal flow.</text>
+  <text x="56" y="330" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#525866">Raw 24h: ${escXml(fmtCompactUsd(hl.total_reported_h24_volume_usd))} → Est. Net-Directional Adjusted: ${escXml(fmtCompactUsd(hl.estimated_adjusted_h24_volume_usd))}</text>
 
   <!-- KPI strip left -->
-  <rect x="56" y="370" width="252" height="106" rx="14" fill="#F8F7F4" stroke="#E3E1DA" />
-  <text x="74" y="400" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#525866">CG Artifact Flag Rate</text>
-  <text x="74" y="446" font-family="Consolas, monospace" font-size="34" font-weight="800" fill="#14171F">${hl.anomalous_trade_share_pct.toFixed(2)}%</text>
-  <text x="74" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">is_anomalous catches artifacts</text>
+  <rect x="56" y="366" width="252" height="108" rx="14" fill="#F8F7F4" stroke="#E3E1DA" />
+  <text x="74" y="396" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#525866">CG Artifact Flag Rate</text>
+  <text x="74" y="442" font-family="Consolas, monospace" font-size="34" font-weight="800" fill="#14171F">${hl.anomalous_trade_share_pct.toFixed(2)}%</text>
+  <text x="74" y="462" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">is_anomalous catches artifacts</text>
 
-  <rect x="324" y="370" width="268" height="106" rx="14" fill="#FFF1F2" stroke="#FECDD3" />
-  <text x="342" y="400" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#881337">Pools &lt;= 35 Wallets</text>
-  <text x="342" y="446" font-family="Consolas, monospace" font-size="34" font-weight="800" fill="#B91C1C">${hl.pct_pools_under_35_wallets.toFixed(1)}%</text>
-  <text x="342" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#881337">${hl.pools_under_35_wallets}/${hl.scored_pools} in 300-swap window</text>
+  <rect x="324" y="366" width="268" height="108" rx="14" fill="#FFF1F2" stroke="#FECDD3" />
+  <text x="342" y="396" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#881337">Pools &lt;= 35 Wallets</text>
+  <text x="342" y="442" font-family="Consolas, monospace" font-size="34" font-weight="800" fill="#B91C1C">${hl.pct_pools_under_35_wallets.toFixed(1)}%</text>
+  <text x="342" y="462" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#881337">${hl.pools_under_35_wallets}/${hl.scored_pools} in 300-swap window</text>
 
-  <rect x="56" y="492" width="536" height="82" rx="14" fill="#F4F2EC" />
-  <text x="74" y="522" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#14171F">BROAD-ORGANIC: ${hl.verdict_counts["BROAD-ORGANIC"]} · CONCENTRATED-CHURN: ${hl.verdict_counts["CONCENTRATED-CHURN"]} · FLOW: ${hl.verdict_counts["CONCENTRATED-FLOW"]}</text>
-  <text x="74" y="550" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#525866">Measures concentration &amp; two-way churn objectively (market makers, bots &amp; wash all churn).</text>
+  <rect x="56" y="490" width="536" height="84" rx="14" fill="#F4F2EC" />
+  <text x="74" y="520" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#14171F">DATA SIGNAL, NOT VERDICT · ORGANIC-BROAD: ${hl.verdict_counts["ORGANIC-BROAD"]} · HIGH-CHURN: ${hl.verdict_counts["HIGH-CHURN-RECYCLED"]}</text>
+  <text x="74" y="548" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#525866">Anomalous != wash intent; market makers, arb bots &amp; split fills also cycle.</text>
 
-  <!-- Right DEX Churn Ranking -->
+  <!-- Right DEX VWAP Ranking -->
   <rect x="616" y="142" width="528" height="432" rx="18" fill="#F8F7F4" stroke="#E3E1DA" />
-  <text x="640" y="182" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800" fill="#14171F">Two-Way Churn by Solana DEX</text>
-  <text x="640" y="206" font-family="Consolas, monospace" font-size="13" fill="#525866">Qualified venues (&gt;= 3 pools floor) · avg % recycled volume</text>
+  <text x="640" y="182" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800" fill="#14171F">Non-Organic Share by Solana DEX</text>
+  <text x="640" y="206" font-family="Consolas, monospace" font-size="13" fill="#525866">Ranked by VWAP non-organic % (&gt;= 3 pools floor)</text>
   <line x1="640" y1="226" x2="1120" y2="226" stroke="#E3E1DA" />
   <text x="640" y="256" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#525866">VENUE</text>
-  <text x="1142" y="256" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#525866">CHURN %</text>
+  <text x="1142" y="256" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#525866">VWAP %</text>
   ${venueRows}
 
   <line x1="56" y1="596" x2="1144" y2="596" stroke="#EAE8E1" stroke-width="1.5" />
   <text x="56" y="626" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#14171F">Data by CoinGecko API</text>
-  <text x="236" y="626" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#525866">· Verified on Solana Mainnet RPC · Offline SHA-256 verifiable</text>
+  <text x="236" y="626" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#525866">· Verified on Solana Mainnet RPC · Offline Ed25519 + SHA-256</text>
   <text x="1144" y="626" text-anchor="end" font-family="Consolas, monospace" font-size="13" font-weight="600" fill="#525866">${stamp}</text>
 </svg>`;
 }
@@ -127,7 +135,7 @@ export function buildPoolCardSvg(pool: PoolResult, receiptSha?: string): string 
   <g transform="translate(56, 52)">
     ${LOGO_SVG}
     <text x="52" y="25" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="800" fill="#14171F">titrate</text>
-    <text x="148" y="25" font-family="Consolas, monospace" font-size="14" fill="#525866">${escXml(shortAddr(pool.pool_address, 8, 6))} · ${escXml(pool.pool_dex)}</text>
+    <text x="148" y="25" font-family="Consolas, monospace" font-size="14" fill="#525866">${escXml(shortAddr(pool.pool_address, 8, 6))} · ${escXml(pool.pool_dex)} · DATA SIGNAL, NOT VERDICT</text>
   </g>
 
   <rect x="850" y="54" width="294" height="38" rx="19" fill="${palette.bg}" stroke="${palette.stroke}" stroke-width="1.5" />
@@ -136,7 +144,7 @@ export function buildPoolCardSvg(pool: PoolResult, receiptSha?: string): string 
   <line x1="56" y1="108" x2="1144" y2="108" stroke="#EAE8E1" stroke-width="1.5" />
 
   <text x="56" y="176" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#14171F">${escXml(pool.pool_name)}</text>
-  <text x="56" y="214" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#525866">${escXml(pool.verdict_reason)}</text>
+  <text x="56" y="214" font-family="Inter, system-ui, sans-serif" font-size="19" fill="#525866">${escXml(pool.verdict_reason)}</text>
 
   <!-- Score & 4 Signal Boxes -->
   <rect x="56" y="246" width="248" height="164" rx="16" fill="#14171F" />
@@ -150,14 +158,14 @@ export function buildPoolCardSvg(pool: PoolResult, receiptSha?: string): string 
   <text x="344" y="386" font-family="Consolas, monospace" font-size="14" fill="#525866">${pool.swaps_per_wallet.toFixed(1)} swaps/wallet · eff ${pool.effective_traders.toFixed(1)}</text>
 
   <rect x="596" y="246" width="264" height="164" rx="16" fill="#FFF1F2" stroke="#FECDD3" />
-  <text x="618" y="280" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#881337">Two-Way Recycled Churn</text>
-  <text x="618" y="344" font-family="Consolas, monospace" font-size="52" font-weight="800" fill="#B91C1C">${fmtPct(pool.recycled_volume_pct)}</text>
-  <text x="618" y="386" font-family="Consolas, monospace" font-size="14" fill="#881337">Net directional flow: ${fmtPct(pool.net_flow_pct)}</text>
+  <text x="618" y="280" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#881337">Non-Organic Flow</text>
+  <text x="618" y="344" font-family="Consolas, monospace" font-size="52" font-weight="800" fill="#B91C1C">${fmtPct(pool.non_organic_volume_pct)}</text>
+  <text x="618" y="386" font-family="Consolas, monospace" font-size="14" fill="#881337">Churn ${fmtPct(pool.recycled_volume_pct)} · Mean ${fmtPct(pool.mean_wallet_churn_pct)}</text>
 
   <rect x="878" y="246" width="266" height="164" rx="16" fill="#F8F7F4" stroke="#E3E1DA" />
-  <text x="900" y="280" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#525866">24h Vol &amp; CG Artifact</text>
-  <text x="900" y="344" font-family="Consolas, monospace" font-size="44" font-weight="800" fill="#14171F">${escXml(fmtCompactUsd(pool.h24_volume_usd))}</text>
-  <text x="900" y="386" font-family="Consolas, monospace" font-size="14" fill="#525866">is_anomalous: ${fmtPct(pool.anomalous_trade_pct)} trades</text>
+  <text x="900" y="280" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#525866">Raw vs. Adjusted 24h</text>
+  <text x="900" y="344" font-family="Consolas, monospace" font-size="38" font-weight="800" fill="#14171F">${escXml(fmtCompactUsd(pool.h24_volume_usd))}</text>
+  <text x="900" y="386" font-family="Consolas, monospace" font-size="14" fill="#0F766E">Adj: ${escXml(fmtCompactUsd(pool.adjusted_h24_volume_usd))} · Ano: ${fmtPct(pool.anomalous_trade_pct)}</text>
 
   <!-- Top-5 Wallet Share Bar -->
   <rect x="56" y="434" width="1088" height="132" rx="16" fill="#F8F7F4" stroke="#E3E1DA" />
@@ -169,7 +177,7 @@ export function buildPoolCardSvg(pool: PoolResult, receiptSha?: string): string 
 
   <line x1="56" y1="596" x2="1144" y2="596" stroke="#EAE8E1" stroke-width="1.5" />
   <text x="56" y="626" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#14171F">Data by CoinGecko API</text>
-  <text x="236" y="626" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#525866">· Reports objective structural signals, not intent</text>
+  <text x="236" y="626" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#525866">· Data signal, not verdict · tx_from_address = fee payer/signer</text>
   <text x="1144" y="626" text-anchor="end" font-family="Consolas, monospace" font-size="13" font-weight="600" fill="#525866">${escXml(shaNote)}</text>
 </svg>`;
 }

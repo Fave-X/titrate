@@ -1,7 +1,10 @@
 import hashlib
 import json
+import shutil
+import subprocess
 import unittest
 
+from engine.ed25519 import build_census_signing_payload, public_key_from_seed, sign, verify
 from engine.titration import build_venue_leaderboard, compute_headline_metrics, titrate_pool
 from verify_census import verify_bundle
 
@@ -80,24 +83,35 @@ class OfflineVerifierTests(unittest.TestCase):
         }
         lb = build_venue_leaderboard([pool])
         hl = compute_headline_metrics([pool], lb)
-        return {
+        bundle = {
             "schema_version": "1.0.0",
+            "generated_at": "2026-12-09T03:13:48Z",
             "pools": [pool],
             "venue_leaderboard": lb,
             "headline_metrics": hl,
             "receipts": receipts,
             "raw_inputs": raw_inputs,
         }
+        seed = hashlib.sha256(b"titrate-test-seed").digest()
+        payload = build_census_signing_payload(bundle)
+        bundle["ed25519_attestation"] = {
+            "algorithm": "Ed25519",
+            "public_key_hex": public_key_from_seed(seed).hex(),
+            "signature_hex": sign(payload, seed).hex(),
+            "payload_sha256": hashlib.sha256(payload).hexdigest(),
+        }
+        return bundle
 
     def test_valid_bundle_passes(self) -> None:
         ok, errs, summary = verify_bundle(self._build_valid_bundle())
         self.assertTrue(ok, errs)
         self.assertEqual(summary["pools_verified"], 1)
         self.assertEqual(summary["sha256_matched"], 2)
+        self.assertTrue(summary["ed25519_verified"])
 
-    def test_tampering_verdict_or_raw_payload_fails(self) -> None:
+    def test_tampering_verdict_raw_or_ed25519_fails(self) -> None:
         b1 = self._build_valid_bundle()
-        b1["pools"][0]["verdict"] = "BROAD-ORGANIC"
+        b1["pools"][0]["verdict"] = "ORGANIC-BROAD"
         ok1, errs1, _ = verify_bundle(b1)
         self.assertFalse(ok1)
         self.assertTrue(any("mismatch" in e for e in errs1))
@@ -107,6 +121,31 @@ class OfflineVerifierTests(unittest.TestCase):
         ok2, errs2, _ = verify_bundle(b2)
         self.assertFalse(ok2)
         self.assertTrue(any("SHA-256 mismatch" in e for e in errs2))
+
+        b3 = self._build_valid_bundle()
+        b3["ed25519_attestation"]["signature_hex"] = "00" * 64
+        ok3, errs3, _ = verify_bundle(b3)
+        self.assertFalse(ok3)
+        self.assertTrue(any("Ed25519" in e for e in errs3))
+
+    def test_ed25519_matches_node_crypto_rfc8032(self) -> None:
+        seed = bytes(range(32))
+        msg = b"titrate-rfc8032-cross-check"
+        pk = public_key_from_seed(seed)
+        sig = sign(msg, seed)
+        self.assertTrue(verify(msg, sig, pk))
+
+        node = shutil.which("node")
+        if node:
+            js = (
+                "const c=require('node:crypto');"
+                "const spki=Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),Buffer.from(process.argv[1],'hex')]);"
+                "const key=c.createPublicKey({key:spki,format:'der',type:'spki'});"
+                "const ok=c.verify(null,Buffer.from(process.argv[3],'utf8'),key,Buffer.from(process.argv[2],'hex'));"
+                "console.log(ok?'NODE_OK':'NODE_FAIL');if(!ok)process.exit(1);"
+            )
+            out = subprocess.check_output([node, "-e", js, pk.hex(), sig.hex(), msg.decode("utf-8")], text=True).strip()
+            self.assertEqual(out, "NODE_OK")
 
 
 if __name__ == "__main__":

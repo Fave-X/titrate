@@ -11,8 +11,8 @@ export const VERDICT_META: Record<
     dotColor: string;
   }
 > = {
-  "BROAD-ORGANIC": {
-    label: "BROAD-ORGANIC",
+  "ORGANIC-BROAD": {
+    label: "ORGANIC-BROAD",
     shortRule: "> 45 wallets, Top 5 < 50%, < 75% two-way churn",
     bg: "bg-teal-50",
     text: "text-teal-800",
@@ -21,22 +21,22 @@ export const VERDICT_META: Record<
   },
   "CONCENTRATED-FLOW": {
     label: "CONCENTRATED-FLOW",
-    shortRule: "Top 5 >= 50% share OR <= 45 unique wallets (directional)",
+    shortRule: "Top 5 >= 50% share OR <= 45 unique signers (directional)",
     bg: "bg-amber-50",
     text: "text-amber-800",
     border: "border-amber-300",
     dotColor: "#B45309",
   },
-  "CONCENTRATED-CHURN": {
-    label: "CONCENTRATED-CHURN",
+  "HIGH-CHURN-RECYCLED": {
+    label: "HIGH-CHURN-RECYCLED",
     shortRule: ">= 75% two-way churn OR (<= 35 wallets / >= 60% Top 5 with >= 55% churn)",
     bg: "bg-rose-50",
     text: "text-rose-800",
     border: "border-rose-300",
     dotColor: "#B91C1C",
   },
-  "ARTIFACT-POLLUTED": {
-    label: "ARTIFACT-POLLUTED",
+  "ANOMALY-POLLUTED": {
+    label: "ANOMALY-POLLUTED",
     shortRule: "CoinGecko is_anomalous >= 10% of swaps or volume",
     bg: "bg-purple-50",
     text: "text-purple-800",

@@ -1,6 +1,7 @@
 """Titrate pure-Python stdlib forensic volume-authenticity engine."""
 
 from engine.coingecko import CoinGeckoClient, CoinGeckoError, load_dotenv, sanitize_text
+from engine.ed25519 import build_census_signing_payload, public_key_from_seed, sign, verify
 from engine.solana_rpc import SolanaRpcClient
 from engine.titration import (
     MIN_TRADES_FOR_VERDICT,

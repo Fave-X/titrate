@@ -100,7 +100,7 @@ class ServerHandlersTests(unittest.TestCase):
             )
             self.assertEqual(st1, 200)
             self.assertEqual(body1["resolved_via"], "pool")
-            self.assertEqual(body1["pool"]["verdict"], "BROAD-ORGANIC")
+            self.assertEqual(body1["pool"]["verdict"], "ORGANIC-BROAD")
 
             st2, body2 = handle_titrate(
                 "MintAddr11111111111111111111111111111111111",

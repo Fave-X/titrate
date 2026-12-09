@@ -1,0 +1,81 @@
+import { VerdictBadge } from "@/components/VerdictBadge";
+import { fmtPct } from "@/lib/format";
+import type { DriftBundle } from "@/types/titrate";
+
+export function DriftRecheckCard({ drift }: { drift: DriftBundle | null }) {
+  if (!drift || drift.rows.length === 0) return null;
+
+  return (
+    <section className="rounded-2xl border border-[#E3E1DA] bg-white p-5 shadow-xs">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 className="font-serif text-lg font-bold text-[#14171F]">
+            Capture-Time vs. Live Drift Recheck (12h Later)
+          </h2>
+          <p className="text-sm text-[#525866] text-pretty">
+            Re-auditing 6 pools live from <span className="font-mono text-xs">{drift.baseline_capture_at.slice(0, 16)}Z</span> to{" "}
+            <span className="font-mono text-xs">{drift.generated_at.slice(0, 16)}Z</span> (plus fixed 60m <code className="font-mono text-xs">/trades/range</code> checks) tests whether high-churn bursts persist or vanish.
+          </p>
+        </div>
+        <span className="font-mono text-xs text-[#525866]">
+          {drift.total_receipts} drift receipts · Data by CoinGecko API
+        </span>
+      </div>
+
+      <div
+        tabIndex={0}
+        role="region"
+        aria-labelledby="drift-table-caption"
+        className="table-wrapper mt-3 border-t border-[#E3E1DA]"
+      >
+        <table className="titrate-table text-left text-xs">
+          <caption id="drift-table-caption" className="sr-only">
+            Capture-time versus live signal drift across 6 representative Solana pools
+          </caption>
+          <thead>
+            <tr className="border-b border-[#E3E1DA] text-xs font-semibold tracking-wide text-[#525866] uppercase">
+              <th className="px-3.5 py-2.5">Pool</th>
+              <th className="px-3 py-2.5">Capture Signal</th>
+              <th className="px-3 py-2.5">Live Signal (12h)</th>
+              <th className="px-3 py-2.5 text-right">Wallets (Cap → Live)</th>
+              <th className="px-3 py-2.5 text-right">Non-Organic (Cap → Live)</th>
+              <th className="px-3.5 py-2.5 text-right">Fixed 60m Range</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#F0EEE8]">
+            {drift.rows.map((r) => (
+              <tr key={r.pool_address} className="hover:bg-[#F8F7F4]">
+                <th className="px-3.5 py-2.5 font-semibold text-[#14171F]">
+                  <div>{r.pool_name}</div>
+                  <div className="font-mono text-xs font-normal text-[#525866]">
+                    {r.pool_dex}
+                  </div>
+                </th>
+                <td data-label="Capture Signal" className="px-3 py-2.5">
+                  <VerdictBadge verdict={r.capture_signal} />
+                </td>
+                <td data-label="Live Signal" className="px-3 py-2.5">
+                  <VerdictBadge verdict={r.live_signal} />
+                </td>
+                <td data-label="Wallets" className="px-3 py-2.5 text-right font-mono">
+                  {r.capture_wallets} → <strong>{r.live_wallets}</strong>{" "}
+                  <span className="text-[#525866]">
+                    ({r.delta_wallets >= 0 ? `+${r.delta_wallets}` : r.delta_wallets})
+                  </span>
+                </td>
+                <td data-label="Non-Organic" className="px-3 py-2.5 text-right font-mono">
+                  {fmtPct(r.capture_non_organic_pct)} → <strong>{fmtPct(r.live_non_organic_pct)}</strong>
+                </td>
+                <td data-label="Fixed 60m Range" className="px-3.5 py-2.5 text-right font-mono text-[#525866]">
+                  {r.fixed_60m
+                    ? `${r.fixed_60m.trades} swaps · ${r.fixed_60m.unique_wallets}w`
+                    : "n/a"}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}

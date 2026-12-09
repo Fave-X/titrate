@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, Download, FileCheck2, Image as ImageIcon, ShieldCheck } from "lucide-react";
 import { ConcentrationScatter } from "@/components/ConcentrationScatter";
 import { DialogShell } from "@/components/DialogShell";
+import { DriftRecheckCard } from "@/components/DriftRecheckCard";
 import { LiveLookupBar } from "@/components/LiveLookupBar";
 import { PoolDrawer } from "@/components/PoolDrawer";
 import { PoolLedgerTable } from "@/components/PoolLedgerTable";
@@ -9,26 +10,28 @@ import { ReceiptDrawer } from "@/components/ReceiptDrawer";
 import { TitrateLogo } from "@/components/TitrateLogo";
 import { VenueLeaderboard } from "@/components/VenueLeaderboard";
 import { VerdictBadge } from "@/components/VerdictBadge";
-import { fetchCensus, runLiveTitrate } from "@/lib/api";
+import { fetchCensus, fetchDriftRecheck, runLiveTitrate } from "@/lib/api";
 import { buildCensusCardSvg, downloadPngFromSvg, downloadSvg } from "@/lib/cardExporter";
 import { fmtCompactUsd, VERDICT_META } from "@/lib/format";
 import type {
   CensusBundle,
+  DriftBundle,
   LiveTitrateResponse,
   PoolResult,
   Verdict,
 } from "@/types/titrate";
 
 const ALL_VERDICTS: Verdict[] = [
-  "BROAD-ORGANIC",
+  "ORGANIC-BROAD",
   "CONCENTRATED-FLOW",
-  "CONCENTRATED-CHURN",
-  "ARTIFACT-POLLUTED",
+  "HIGH-CHURN-RECYCLED",
+  "ANOMALY-POLLUTED",
   "INCOMPLETE",
 ];
 
 export default function App() {
   const [census, setCensus] = useState<CensusBundle | null>(null);
+  const [drift, setDrift] = useState<DriftBundle | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
 
   const [isJudgeRoute, setIsJudgeRoute] = useState(
@@ -56,6 +59,7 @@ export default function App() {
       .catch((err: unknown) =>
         setLoadErr(err instanceof Error ? err.message : "Failed to load census data.")
       );
+    fetchDriftRecheck().then((d) => setDrift(d));
   }, []);
 
   const navigate = (toJudge: boolean) => {
@@ -251,20 +255,24 @@ export default function App() {
               </div>
               <h1 className="max-w-[26ch] font-serif text-3xl leading-tight font-bold tracking-tight text-balance text-[#14171F] sm:text-5xl">
                 <span className="font-mono text-[#B91C1C]">
-                  {hl.recycled_volume_share_pct.toFixed(1)}%
+                  {hl.non_organic_volume_share_pct.toFixed(1)}%
                 </span>{" "}
-                of sampled Solana long-tail volume is two-way wallet churn.
+                of sampled Solana long-tail volume is non-organic flow.
               </h1>
-              <p className="max-w-[58ch] text-sm leading-relaxed text-[#525866]">
+              <p className="max-w-[58ch] text-sm leading-relaxed text-[#525866] text-pretty">
                 Across <strong>{hl.scored_pools}</strong> stratified pools reporting{" "}
                 <strong className="text-[#14171F]">
                   {fmtCompactUsd(hl.total_reported_h24_volume_usd)}
                 </strong>{" "}
-                24h volume, CoinGecko&apos;s native <code className="font-mono text-xs text-[#14171F]">is_anomalous</code> flag catches{" "}
+                24h volume (est. net-directional{" "}
+                <strong className="text-[#0F766E]">
+                  {fmtCompactUsd(hl.estimated_adjusted_h24_volume_usd)}
+                </strong>
+                ), CoinGecko&apos;s <code className="font-mono text-xs text-[#14171F]">is_anomalous</code> flags{" "}
                 <strong className="text-[#14171F]">
                   {hl.anomalous_trade_share_pct.toFixed(2)}%
                 </strong>{" "}
-                artifact swaps — while Titrate exposes the trader concentration and symmetric churn underneath.
+                artifacts — Titrate adds concentration and churn signals underneath.
               </p>
             </div>
 
@@ -288,12 +296,12 @@ export default function App() {
                 </div>
               </div>
               <div>
-                <div className="text-xs font-medium text-[#525866]">Broadest Venue</div>
+                <div className="text-xs font-medium text-[#525866]">Lowest VWAP Venue</div>
                 <div className="mt-1 font-mono text-xl font-bold text-[#0F766E]">
-                  {hl.broadest_venue_by_score ?? "--"}
+                  {hl.lowest_non_organic_venue_vwap ?? "--"}
                 </div>
                 <div className="font-mono text-xs text-[#525866]">
-                  lowest: {hl.most_concentrated_venue_by_score ?? "--"}
+                  highest: {hl.highest_non_organic_venue_vwap ?? "--"}
                 </div>
               </div>
               <div>
@@ -332,7 +340,7 @@ export default function App() {
           <section className="flex flex-col justify-between rounded-2xl border border-[#E3E1DA] bg-white p-5 shadow-xs lg:col-span-5">
             <div>
               <h2 className="font-serif text-lg font-bold text-[#14171F]">
-                Deterministic Grading Method
+                Data Signal Calibration (Data Signal, Not Verdict)
               </h2>
               <p className="mt-1 max-w-[52ch] text-sm leading-relaxed text-[#525866] text-pretty">
                 CoinGecko&apos;s <code className="font-mono">is_anomalous</code> targets rounding and zero-value artifacts. Titrate adds deterministic concentration and two-way churn layers on top, without alleging intent.
@@ -373,6 +381,9 @@ export default function App() {
           onSelectDex={(dex) => setDexFilter(dex)}
         />
 
+        {/* Capture-vs-Live Drift Recheck */}
+        <DriftRecheckCard drift={drift} />
+
         {/* Full 65-Pool Ledger */}
         <PoolLedgerTable
           pools={census.pools}
@@ -393,7 +404,7 @@ export default function App() {
               Data by CoinGecko API · Confirmed on Solana Mainnet RPC
             </p>
             <p className="font-mono text-sm">
-              {census.total_receipts} SHA-256 receipts · python verify_census.py snapshots/full/census.full.json
+              {census.total_receipts} SHA-256{census.ed25519_attestation ? " + Ed25519" : ""} · python verify_census.py snapshots/full/census.full.json
             </p>
           </div>
           <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[#525866] text-pretty">
@@ -460,6 +471,7 @@ export default function App() {
         open={receiptsOpen}
         onClose={() => setReceiptsOpen(false)}
         receipts={combinedReceipts}
+        attestation={census.ed25519_attestation}
       />
     </div>
   );

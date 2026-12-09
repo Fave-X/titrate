@@ -72,12 +72,12 @@ export function PoolDrawer({ pool, receipts, onClose }: PoolDrawerProps) {
               </div>
             </div>
             <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5">
-              <div className="text-xs font-medium text-rose-800">Two-Way Churn</div>
+              <div className="text-xs font-medium text-rose-800">Non-Organic Churn</div>
               <div className="mt-1 font-mono text-2xl font-bold text-[#B91C1C]">
                 {fmtPct(pool.recycled_volume_pct)}
               </div>
               <div className="mt-0.5 font-mono text-xs text-rose-800">
-                Net directional: {fmtPct(pool.net_flow_pct)}
+                Mean {fmtPct(pool.mean_wallet_churn_pct)} · Net {fmtPct(pool.net_flow_pct)}
               </div>
             </div>
             <div className="rounded-xl border border-[#E3E1DA] bg-[#F8F7F4] p-3.5">
@@ -207,7 +207,7 @@ export function PoolDrawer({ pool, receipts, onClose }: PoolDrawerProps) {
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E3E1DA] pt-3 text-xs text-[#525866]">
-            <span>Data by CoinGecko API · Verified via Solana Mainnet RPC</span>
+            <span>Data by CoinGecko API · Data signal, not verdict · tx_from_address = fee payer/signer</span>
             <span className="font-mono">{pool.receipt_ids.length} receipts linked</span>
           </div>
         </div>

@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { Check, Copy, Terminal } from "lucide-react";
 import { DialogShell } from "@/components/DialogShell";
-import type { Receipt } from "@/types/titrate";
+import type { Ed25519Attestation, Receipt } from "@/types/titrate";
 
 interface ReceiptDrawerProps {
   open: boolean;
   onClose: () => void;
   receipts: Receipt[];
+  attestation?: Ed25519Attestation;
 }
 
-export function ReceiptDrawer({ open, onClose, receipts }: ReceiptDrawerProps) {
+export function ReceiptDrawer({ open, onClose, receipts, attestation }: ReceiptDrawerProps) {
   const [sourceFilter, setSourceFilter] = useState<"all" | "coingecko" | "solana_rpc">("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -49,6 +50,14 @@ export function ReceiptDrawer({ open, onClose, receipts }: ReceiptDrawerProps) {
             Copy CLI
           </button>
         </div>
+
+        {attestation && (
+          <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 text-xs text-teal-900">
+            <div className="font-bold">Ed25519 Census Attestation ({attestation.algorithm})</div>
+            <div className="mt-1 truncate font-mono">Public Key: {attestation.public_key_hex}</div>
+            <div className="truncate font-mono">Signature: {attestation.signature_hex}</div>
+          </div>
+        )}
 
         <div className="flex flex-wrap gap-2">
           {(["all", "coingecko", "solana_rpc"] as const).map((src) => (

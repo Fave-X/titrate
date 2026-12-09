@@ -5,10 +5,10 @@ import type { PoolResult, Verdict } from "@/types/titrate";
 
 const VERDICT_FILTERS: Array<"ALL" | Verdict> = [
   "ALL",
-  "CONCENTRATED-CHURN",
+  "HIGH-CHURN-RECYCLED",
   "CONCENTRATED-FLOW",
-  "BROAD-ORGANIC",
-  "ARTIFACT-POLLUTED",
+  "ORGANIC-BROAD",
+  "ANOMALY-POLLUTED",
 ];
 
 interface PoolLedgerTableProps {
@@ -124,7 +124,7 @@ export function PoolLedgerTable({
               <th className="px-3 py-2.5 text-right">Top-5 Share</th>
               <th className="px-3 py-2.5 text-right">Two-Way Churn</th>
               <th className="px-3 py-2.5 text-right">CG Artifact</th>
-              <th className="px-3 py-2.5">Verdict</th>
+              <th className="px-3 py-2.5">Data Signal</th>
               <th className="px-3.5 py-2.5 text-right">Score</th>
             </tr>
           </thead>

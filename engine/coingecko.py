@@ -182,6 +182,21 @@ class CoinGeckoClient:
         suffix = "?include_anomalous=true" if include_anomalous else ""
         return self.get(f"/onchain/networks/solana/pools/{pool_address}/trades{suffix}", label="pool_trades")
 
+    def pool_trades_range(
+        self,
+        pool_address: str,
+        from_ts: int,
+        to_ts: int,
+        *,
+        include_anomalous: bool = True,
+    ) -> tuple[Any, str]:
+        """Fetch swaps within a fixed Unix epoch window [from_ts, to_ts] for comparability."""
+        params: dict[str, Any] = {"from": int(from_ts), "to": int(to_ts)}
+        if include_anomalous:
+            params["include_anomalous"] = "true"
+        qs = urllib.parse.urlencode(params)
+        return self.get(f"/onchain/networks/solana/pools/{pool_address}/trades/range?{qs}", label="trades_range")
+
     def token_info(self, mint: str, *, allow_404: bool = True) -> tuple[Any, str]:
         """Fetch SPL token metadata, authorities, GT score, and holder concentration."""
         return self.get(f"/onchain/networks/solana/tokens/{mint}/info", label="token_info", allow_404=allow_404)

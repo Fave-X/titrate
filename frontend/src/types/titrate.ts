@@ -1,8 +1,8 @@
 export type Verdict =
-  | "BROAD-ORGANIC"
+  | "ORGANIC-BROAD"
   | "CONCENTRATED-FLOW"
-  | "CONCENTRATED-CHURN"
-  | "ARTIFACT-POLLUTED"
+  | "HIGH-CHURN-RECYCLED"
+  | "ANOMALY-POLLUTED"
   | "INCOMPLETE";
 
 export interface TopWalletRow {
@@ -59,7 +59,11 @@ export interface PoolResult {
   effective_traders: number;
   recycled_volume_usd: number;
   recycled_volume_pct: number;
+  mean_wallet_churn_pct: number;
   net_flow_pct: number;
+  non_organic_volume_usd: number;
+  non_organic_volume_pct: number;
+  adjusted_h24_volume_usd: number;
   two_way_wallet_count: number;
   authenticity_score: number;
   verdict: Verdict;
@@ -81,7 +85,9 @@ export interface VenueRow {
   scored_pools: number;
   small_sample: boolean;
   total_h24_volume_usd: number;
+  adjusted_h24_volume_usd: number;
   total_sampled_volume_usd: number;
+  non_organic_vwap_pct: number;
   median_unique_wallets: number;
   avg_recycled_pct: number;
   avg_top5_share_pct: number;
@@ -97,9 +103,12 @@ export interface HeadlineMetrics {
   incomplete_pools: number;
   total_sampled_trades: number;
   total_reported_h24_volume_usd: number;
+  estimated_adjusted_h24_volume_usd: number;
   total_sampled_volume_usd: number;
   total_recycled_volume_usd: number;
   recycled_volume_share_pct: number;
+  non_organic_volume_usd: number;
+  non_organic_volume_share_pct: number;
   total_anomalous_trades: number;
   anomalous_trade_share_pct: number;
   anomalous_volume_share_pct: number;
@@ -108,6 +117,8 @@ export interface HeadlineMetrics {
   median_unique_wallets: number;
   avg_authenticity_score: number;
   verdict_counts: Record<Verdict, number>;
+  highest_non_organic_venue_vwap: string | null;
+  lowest_non_organic_venue_vwap: string | null;
   most_concentrated_venue_by_score: string | null;
   broadest_venue_by_score: string | null;
 }
@@ -123,6 +134,13 @@ export interface Receipt {
   captured_at?: string;
 }
 
+export interface Ed25519Attestation {
+  algorithm: string;
+  public_key_hex: string;
+  signature_hex: string;
+  payload_sha256: string;
+}
+
 export interface CensusBundle {
   schema_version: string;
   generated_at: string;
@@ -133,6 +151,7 @@ export interface CensusBundle {
   venue_leaderboard: VenueRow[];
   total_receipts: number;
   receipts: Receipt[];
+  ed25519_attestation?: Ed25519Attestation;
   pools: PoolResult[];
 }
 
@@ -145,4 +164,37 @@ export interface LiveTitrateResponse {
   pool: PoolResult;
   total_receipts: number;
   receipts: Receipt[];
+}
+
+export interface DriftRow {
+  pool_address: string;
+  pool_name: string;
+  pool_dex: string;
+  capture_time_utc: string;
+  live_time_utc: string;
+  capture_signal: Verdict;
+  live_signal: Verdict;
+  capture_wallets: number;
+  live_wallets: number;
+  delta_wallets: number;
+  capture_non_organic_pct: number;
+  live_non_organic_pct: number;
+  delta_non_organic_pct: number;
+  capture_anomalous_pct: number;
+  live_anomalous_pct: number;
+  fixed_60m: {
+    window_sec: number;
+    trades: number;
+    unique_wallets: number;
+    non_organic_pct: number;
+  } | null;
+}
+
+export interface DriftBundle {
+  schema_version: string;
+  generated_at: string;
+  baseline_capture_at: string;
+  attribution: string;
+  rows: DriftRow[];
+  total_receipts: number;
 }

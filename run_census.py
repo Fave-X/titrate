@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import pathlib
 from typing import Any
 
 from engine.coingecko import CoinGeckoClient, CoinGeckoError, load_dotenv
+from engine.ed25519 import build_census_signing_payload, public_key_from_seed, sign
 from engine.solana_rpc import SolanaRpcClient
 from engine.titration import (
     VERDICT_DISCLAIMER,
@@ -146,12 +148,22 @@ def collect_census(*, max_pools: int = 65, rpc_checks_limit: int = 12) -> tuple[
         "sample_window_disclosure": (
             "Each pool audit examines CoinGecko's latest 300-swap /trades?include_anomalous=true "
             "window rather than full 24h swap history, and reports structural concentration/churn "
-            "flags without alleging trader intent."
+            "data signals without alleging trader intent."
         ),
         "headline_metrics": headline,
         "venue_leaderboard": leaderboard,
         "total_receipts": len(all_receipts),
         "receipts": all_receipts,
+    }
+
+    # Sign canonical bundle with ephemeral 32-byte seed in memory (private seed is never written)
+    seed = os.urandom(32)
+    payload_bytes = build_census_signing_payload(common)
+    common["ed25519_attestation"] = {
+        "algorithm": "Ed25519",
+        "public_key_hex": public_key_from_seed(seed).hex(),
+        "signature_hex": sign(payload_bytes, seed).hex(),
+        "payload_sha256": hashlib.sha256(payload_bytes).hexdigest(),
     }
 
     full_bundle = {

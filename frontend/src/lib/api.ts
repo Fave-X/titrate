@@ -1,4 +1,4 @@
-import type { CensusBundle, LiveTitrateResponse } from "@/types/titrate";
+import type { CensusBundle, DriftBundle, LiveTitrateResponse } from "@/types/titrate";
 
 export async function fetchCensus(): Promise<CensusBundle> {
   try {
@@ -7,13 +7,23 @@ export async function fetchCensus(): Promise<CensusBundle> {
       return (await res.json()) as CensusBundle;
     }
   } catch {
-    // Fall back to static bundled snapshot when API server is absent
+    // Fall back to bundled static snapshot when API server is absent
   }
   const fallback = await fetch("/snapshots/census.json");
   if (!fallback.ok) {
     throw new Error(`Could not load census snapshot (HTTP ${fallback.status}).`);
   }
   return (await fallback.json()) as CensusBundle;
+}
+
+export async function fetchDriftRecheck(): Promise<DriftBundle | null> {
+  try {
+    const res = await fetch("/snapshots/recheck_drift.json");
+    if (!res.ok) return null;
+    return (await res.json()) as DriftBundle;
+  } catch {
+    return null;
+  }
 }
 
 export async function runLiveTitrate(address: string): Promise<LiveTitrateResponse> {
