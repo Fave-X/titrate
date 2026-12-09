@@ -1,0 +1,29 @@
+{
+  "receipt": {
+    "id": "08_pool_trades_range",
+    "source": "coingecko",
+    "endpoint": "/onchain/networks/solana/pools/DFPjJ4pK5WHkMmBPKiovqrbTG1kg4yCc7sonrBnN9D3V/trades/range",
+    "http_status": 200,
+    "latency_ms": 575.71,
+    "sha256": "c45ee966f365c7408bf3f70279fdae6ff373f33cce55a9f73bb2b0555b3eb521",
+    "sanitized_curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/DFPjJ4pK5WHkMmBPKiovqrbTG1kg4yCc7sonrBnN9D3V/trades/range?from=1796781389&to=1796784989\"",
+    "schema_summary": {
+      "count": 0,
+      "top_keys": [
+        "data",
+        "meta"
+      ],
+      "first_attr_keys": [],
+      "anomalous_count": 0,
+      "unique_wallets": 0,
+      "param_format": "unix_epoch_seconds"
+    },
+    "captured_at": "2026-12-09T02:56:30Z"
+  },
+  "sample_response": {
+    "data": [],
+    "meta": {
+      "next_cursor": null
+    }
+  }
+}

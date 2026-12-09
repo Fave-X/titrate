@@ -1,0 +1,141 @@
+{
+  "receipt": {
+    "id": "05_pool_details",
+    "source": "coingecko",
+    "endpoint": "/onchain/networks/solana/pools/DFPjJ4pK5WHkMmBPKiovqrbTG1kg4yCc7sonrBnN9D3V",
+    "http_status": 200,
+    "latency_ms": 611.65,
+    "sha256": "bfc9e6086551eeaf4e4657f53a51fdf8fdf6f878a5dde0c7becb96d606ecfbcf",
+    "sanitized_curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/DFPjJ4pK5WHkMmBPKiovqrbTG1kg4yCc7sonrBnN9D3V\"",
+    "schema_summary": {
+      "top_keys": [
+        "data"
+      ],
+      "data_type": "pool",
+      "attr_keys": [
+        "address",
+        "base_token_price_native_currency",
+        "base_token_price_quote_token",
+        "base_token_price_usd",
+        "fdv_usd",
+        "locked_liquidity_percentage",
+        "market_cap_usd",
+        "name",
+        "pool_created_at",
+        "pool_fee_percentage",
+        "pool_name",
+        "price_change_percentage",
+        "quote_token_price_base_token",
+        "quote_token_price_native_currency",
+        "quote_token_price_usd",
+        "reserve_in_usd",
+        "transactions",
+        "volume_usd"
+      ]
+    },
+    "captured_at": "2026-12-09T02:56:27Z"
+  },
+  "sample_response": {
+    "data": {
+      "id": "solana_DFPjJ4pK5WHkMmBPKiovqrbTG1kg4yCc7sonrBnN9D3V",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000239643215616465815398324334744347228463496623905431834859633346",
+        "base_token_price_native_currency": "0.00000401189791370664",
+        "quote_token_price_usd": "60.059051559340229780350881256295782576063371319",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.000004011897914",
+        "quote_token_price_base_token": "249258.585714133",
+        "address": "DFPjJ4pK5WHkMmBPKiovqrbTG1kg4yCc7sonrBnN9D3V",
+        "name": "QRL / SOL",
+        "pool_name": "QRL / SOL",
+        "pool_fee_percentage": null,
+        "pool_created_at": "2026-12-08T14:41:44Z",
+        "fdv_usd": "240950.783665633",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "44.579",
+          "h24": "376.984"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 13374,
+            "sells": 6762,
+            "buyers": 1336,
+            "sellers": 14,
+            "unique_traders": 1340
+          },
+          "h24": {
+            "buys": 60654,
+            "sells": 30450,
+            "buyers": 2030,
+            "sellers": 23,
+            "unique_traders": 2030
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "9285360.01685112",
+          "h24": "41647717.0690969"
+        },
+        "reserve_in_usd": "0.000601762202162811",
+        "locked_liquidity_percentage": "0.000000000451685731454955"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_6itiiRbJ2tDdDjSdFeu1pM3wdBX4se7YSrTc7gVBskug",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  }
+}

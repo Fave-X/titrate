@@ -1,0 +1,21 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Node / Frontend / Vercel
+node_modules/
+dist/
+.vercel/
+
+# Large media artifacts
+demo-video/out/*.mp4
+demo-video/out/*.wav
+scratch/
