@@ -50,14 +50,14 @@ export function PoolLedgerTable({
   });
 
   return (
-    <section className="rounded-2xl border border-[#E3E1DA] bg-white p-5 shadow-xs">
+    <section className="rounded-2xl border border-[#C4D5EC] bg-white p-5 shadow-xs">
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="font-serif text-lg font-bold text-[#14171F]">
+          <h2 className="font-serif text-lg font-bold text-[#0E2F76]">
             Audited Solana Pool Census ({filtered.length} of {pools.length})
           </h2>
-          <p className="text-sm text-[#525866]">
-            Each row scores CoinGecko&apos;s 300-swap window (<code className="font-mono text-xs text-[#14171F]">include_anomalous=true</code>). Click any pool for wallet concentrations &amp; card export.
+          <p className="text-sm text-[#475569]">
+            Each row scores CoinGecko&apos;s 300-swap window (<code className="font-mono text-xs text-[#0E2F76]">include_anomalous=true</code>). Click any pool for wallet concentrations &amp; card export.
           </p>
         </div>
 
@@ -67,13 +67,13 @@ export function PoolLedgerTable({
             onChange={(e) => onChangeSearch(e.target.value)}
             placeholder="Filter pair or pool…"
             aria-label="Filter audited pools"
-            className="rounded-lg border border-[#DCD8CE] bg-[#F8F7F4] px-3 py-1.5 text-xs text-[#14171F] placeholder:text-[#525866] focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
+            className="rounded-lg border border-[#A9C0E0] bg-[#F4FEFF] px-3 py-1.5 text-xs text-[#0E2F76] placeholder:text-[#475569] focus:border-[#0E2F76] focus:bg-white focus:outline-none"
           />
           <select
             value={dexFilter}
             onChange={(e) => onChangeDex(e.target.value)}
             aria-label="Filter by DEX venue"
-            className="rounded-lg border border-[#DCD8CE] bg-[#F8F7F4] px-2.5 py-1.5 font-mono text-xs text-[#14171F]"
+            className="rounded-lg border border-[#A9C0E0] bg-[#F4FEFF] px-2.5 py-1.5 font-mono text-xs text-[#0E2F76]"
           >
             <option value="ALL">All DEXs</option>
             {availableDexes.map((d) => (
@@ -95,8 +95,8 @@ export function PoolLedgerTable({
               onClick={() => onChangeVerdict(v)}
               className={`rounded-full border px-3 py-1 font-mono text-xs font-semibold transition-colors ${
                 active
-                  ? "border-[#14171F] bg-[#14171F] text-white"
-                  : "border-[#E3E1DA] bg-[#F8F7F4] text-[#525866] hover:bg-[#EFECE4]"
+                  ? "border-[#0E2F76] bg-[#0E2F76] text-[#F4FEFF]"
+                  : "border-[#A9C0E0] bg-[#F4FEFF] text-[#0E2F76] hover:bg-[#E6F1FB]"
               }`}
             >
               {v}
@@ -109,14 +109,14 @@ export function PoolLedgerTable({
         tabIndex={0}
         role="region"
         aria-labelledby="pool-ledger-caption"
-        className="table-wrapper mt-2 border-t border-[#E3E1DA]"
+        className="table-wrapper mt-2 border-t border-[#C4D5EC]"
       >
         <table className="titrate-table text-left text-xs">
           <caption id="pool-ledger-caption" className="sr-only">
             Audited Solana liquidity pools with concentration, two-way churn, and anomaly metrics
           </caption>
           <thead>
-            <tr className="border-b border-[#E3E1DA] text-xs font-semibold tracking-wide text-[#525866] uppercase">
+            <tr className="border-b border-[#C4D5EC] text-xs font-semibold tracking-wide text-[#0E2F76] uppercase">
               <th className="px-3.5 py-2.5">Pool</th>
               <th className="px-3 py-2.5">DEX</th>
               <th className="px-3 py-2.5 text-right">24h Vol</th>
@@ -128,20 +128,20 @@ export function PoolLedgerTable({
               <th className="px-3.5 py-2.5 text-right">Score</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#F0EEE8]">
+          <tbody className="divide-y divide-[#E6F1FB]">
             {filtered.map((p) => (
               <tr
                 key={p.pool_address}
                 onClick={() => onInspectPool(p)}
-                className="cursor-pointer hover:bg-[#F8F7F4]"
+                className="cursor-pointer hover:bg-[#F4FEFF]"
               >
-                <th className="px-3.5 py-2.5 font-semibold text-[#14171F]">
+                <th className="px-3.5 py-2.5 font-semibold text-[#0E2F76]">
                   <div>{p.pool_name}</div>
-                  <div className="font-mono text-xs font-normal text-[#525866]">
+                  <div className="font-mono text-xs font-normal text-[#475569]">
                     {shortAddr(p.pool_address)}
                   </div>
                 </th>
-                <td data-label="DEX" className="px-3 py-2.5 font-mono text-[#525866]">
+                <td data-label="DEX" className="px-3 py-2.5 font-mono text-[#475569]">
                   {p.pool_dex}
                 </td>
                 <td data-label="24h Vol" className="px-3 py-2.5 text-right font-mono">
@@ -156,21 +156,21 @@ export function PoolLedgerTable({
                 <td
                   data-label="Two-Way Churn"
                   className={`px-3 py-2.5 text-right font-mono font-semibold ${
-                    p.recycled_volume_pct >= 75 ? "text-[#B91C1C]" : "text-[#14171F]"
+                    p.recycled_volume_pct >= 75 ? "text-[#C81E3A]" : "text-[#0E2F76]"
                   }`}
                 >
                   {fmtPct(p.recycled_volume_pct)}
                 </td>
-                <td data-label="CG Artifact" className="px-3 py-2.5 text-right font-mono">
+                <td data-label="CG Artifact" className="px-3 py-2.5 text-right font-mono text-[#9A3412]">
                   {fmtPct(p.anomalous_trade_pct)}
                 </td>
-                <td data-label="Verdict" className="px-3 py-2.5">
+                <td data-label="Data Signal" className="px-3 py-2.5">
                   <VerdictBadge verdict={p.verdict} />
                 </td>
                 <td data-label="Score" className="px-3.5 py-2.5 text-right">
-                  <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#14171F]">
+                  <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0E2F76]">
                     {p.authenticity_score.toFixed(1)}
-                    <Share2 className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
+                    <Share2 className="h-3.5 w-3.5 text-[#0E2F76]" aria-hidden="true" />
                   </span>
                 </td>
               </tr>

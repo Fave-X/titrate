@@ -64,22 +64,22 @@ export function DialogShell({
       ref={ref}
       {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby={titleId}
-      className={`m-auto w-[calc(100%-2rem)] ${maxWidthClass} max-h-[90vh] overflow-hidden rounded-2xl border border-[#E3E1DA] bg-white p-0 text-[#14171F] shadow-2xl`}
+      className={`m-auto w-[calc(100%-2rem)] ${maxWidthClass} max-h-[90vh] overflow-hidden rounded-2xl border border-[#A9C0E0] bg-white p-0 text-[#0E2F76] shadow-2xl`}
     >
-      <div className="flex items-start justify-between gap-4 border-b border-[#E3E1DA] bg-[#F8F7F4] px-6 py-4">
+      <div className="flex items-start justify-between gap-4 border-b border-[#C4D5EC] bg-[#F4FEFF] px-6 py-4">
         <div className="min-w-0">
-          <h2 id={titleId} className="font-serif text-xl font-bold text-[#14171F]">
+          <h2 id={titleId} className="font-serif text-xl font-bold text-[#0E2F76]">
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-[#525866]">{subtitle}</p>
+            <p className="mt-0.5 text-xs text-[#475569]">{subtitle}</p>
           )}
         </div>
         <button
           type="button"
           onClick={() => ref.current?.close()}
           aria-label="Close dialog"
-          className="rounded-lg border border-[#E3E1DA] bg-white p-1.5 text-[#525866] hover:bg-[#EFECE4] hover:text-[#14171F]"
+          className="rounded-lg border border-[#A9C0E0] bg-white p-1.5 text-[#0E2F76] hover:bg-[#E6F1FB]"
         >
           <X className="h-4 w-4" />
         </button>

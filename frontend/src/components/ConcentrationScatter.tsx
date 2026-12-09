@@ -38,17 +38,17 @@ export function ConcentrationScatter({
   const concLineX = xPos(35);
 
   return (
-    <section className="flex flex-col rounded-2xl border border-[#E3E1DA] bg-white p-5 shadow-xs">
+    <section className="flex flex-col rounded-2xl border border-[#C4D5EC] bg-white p-5 shadow-xs">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="font-serif text-lg font-bold text-[#14171F]">
+          <h2 className="font-serif text-lg font-bold text-[#0E2F76]">
             Concentration Map: Reported Volume vs. Unique Wallets
           </h2>
-          <p className="text-sm text-[#525866]">
+          <p className="text-sm text-[#475569]">
             Each dot is one audited pool (300-swap window). Click any point to inspect &amp; export its card.
           </p>
         </div>
-        <span className="rounded-full bg-rose-50 px-2.5 py-1 font-mono text-xs font-semibold text-[#B91C1C]">
+        <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 font-mono text-xs font-semibold text-[#C81E3A]">
           Shaded: &lt;= 35 wallets
         </span>
       </div>
@@ -66,14 +66,14 @@ export function ConcentrationScatter({
             y={PAD_T}
             width={concLineX - PAD_L}
             height={plotH}
-            fill="rgba(185, 28, 28, 0.06)"
+            fill="rgba(169, 192, 224, 0.24)"
           />
           <line
             x1={concLineX}
             y1={PAD_T}
             x2={concLineX}
             y2={PAD_T + plotH}
-            stroke="#FCA5A5"
+            stroke="#0E2F76"
             strokeWidth="1.2"
             strokeDasharray="4 4"
           />
@@ -98,7 +98,7 @@ export function ConcentrationScatter({
                   y1={y}
                   x2={W - PAD_R}
                   y2={y}
-                  stroke="#EFECE4"
+                  stroke="#E6F1FB"
                   strokeWidth="1"
                 />
                 <text
@@ -107,7 +107,7 @@ export function ConcentrationScatter({
                   textAnchor="end"
                   fontSize="12"
                   fontFamily="JetBrains Mono, monospace"
-                  fill="#525866"
+                  fill="#475569"
                 >
                   {lbl}
                 </text>
@@ -125,7 +125,7 @@ export function ConcentrationScatter({
                   y1={PAD_T + plotH}
                   x2={x}
                   y2={PAD_T + plotH + 5}
-                  stroke="#94A3B8"
+                  stroke="#A9C0E0"
                 />
                 <text
                   x={x}
@@ -133,7 +133,7 @@ export function ConcentrationScatter({
                   textAnchor="middle"
                   fontSize="12"
                   fontFamily="JetBrains Mono, monospace"
-                  fill={val === 35 ? "#B91C1C" : "#525866"}
+                  fill={val === 35 ? "#0E2F76" : "#475569"}
                   fontWeight={val === 35 ? "700" : "500"}
                 >
                   {val}
@@ -147,7 +147,7 @@ export function ConcentrationScatter({
             y={H - 4}
             textAnchor="middle"
             fontSize="13"
-            fill="#525866"
+            fill="#475569"
           >
             Unique Wallets in 300-Swap Sample Window
           </text>
@@ -178,16 +178,16 @@ export function ConcentrationScatter({
         </svg>
 
         {hovered && (
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E3E1DA] bg-[#F8F7F4] px-3.5 py-2 text-xs">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#A9C0E0] bg-[#F4FEFF] px-3.5 py-2 text-xs">
             <div className="flex items-center gap-2">
-              <strong className="font-mono text-[#14171F]">{hovered.pool_name}</strong>
-              <span className="text-[#525866]">({hovered.pool_dex})</span>
+              <strong className="font-mono text-[#0E2F76]">{hovered.pool_name}</strong>
+              <span className="text-[#475569]">({hovered.pool_dex})</span>
               <VerdictBadge verdict={hovered.verdict} />
             </div>
-            <div className="font-mono text-[#525866]">
-              24h <strong className="text-[#14171F]">{fmtCompactUsd(hovered.h24_volume_usd)}</strong> ·{" "}
-              <strong className="text-[#14171F]">{hovered.unique_wallets}</strong> wallets · Churn{" "}
-              <strong className="text-[#B91C1C]">{fmtPct(hovered.recycled_volume_pct)}</strong>
+            <div className="font-mono text-[#475569]">
+              24h <strong className="text-[#0E2F76]">{fmtCompactUsd(hovered.h24_volume_usd)}</strong> ·{" "}
+              <strong className="text-[#0E2F76]">{hovered.unique_wallets}</strong> wallets · Churn{" "}
+              <strong className="text-[#C81E3A]">{fmtPct(hovered.recycled_volume_pct)}</strong>
             </div>
           </div>
         )}

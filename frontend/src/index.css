@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #F8F7F4;
+  --color-paper: #F4FEFF;
   --color-surface: #FFFFFF;
-  --color-ink: #14171F;
-  --color-muted: #525866;
-  --color-rule: #E3E1DA;
-  --color-cobalt: #1D4ED8;
-  --color-crimson: #B91C1C;
-  --color-teal: #0F766E;
+  --color-ink: #0E2F76;
+  --color-muted: #475569;
+  --color-rule: #C4D5EC;
+  --color-cobalt: #0E2F76;
+  --color-crimson: #C81E3A;
+  --color-teal: #0E7490;
   --font-serif: "Newsreader", Georgia, Cambria, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
@@ -32,7 +32,7 @@
 
 /* Native <dialog closedby="any"> backdrop (Modern Web Guidance) */
 dialog::backdrop {
-  background-color: rgba(20, 23, 31, 0.48);
+  background-color: rgba(14, 47, 118, 0.45);
   backdrop-filter: blur(3px);
 }
 
@@ -54,7 +54,7 @@ dialog::backdrop {
   position: sticky;
   inset-block-start: 0;
   z-index: 2;
-  background-color: #F4F2EC;
+  background-color: #E6F1FB;
 }
 
 .titrate-table tbody th {
@@ -81,7 +81,7 @@ dialog::backdrop {
 
   .titrate-table tr {
     margin-block-end: 0.75rem;
-    border: 1px solid #E3E1DA;
+    border: 1px solid #C4D5EC;
     border-radius: 0.75rem;
     padding: 0.5rem 0.75rem;
     background: #FFFFFF;
@@ -90,7 +90,7 @@ dialog::backdrop {
   .titrate-table tbody th {
     position: static;
     padding-block-end: 0.35rem;
-    border-bottom: 1px solid #F0EEE8;
+    border-bottom: 1px solid #E6F1FB;
   }
 
   .titrate-table td {
@@ -105,6 +105,40 @@ dialog::backdrop {
     content: attr(data-label) ": ";
     font-size: 0.75rem;
     font-weight: 600;
-    color: #525866;
+    color: #475569;
+  }
+}
+
+@keyframes orb-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.titrate-orb-ring {
+  animation: orb-spin 2.8s linear infinite;
+}
+
+.titrate-orb-core {
+  animation: orb-breathe 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titrate-orb-ring,
+  .titrate-orb-core {
+    animation: none;
   }
 }
