@@ -377,6 +377,22 @@ export default function App() {
           </section>
         </div>
 
+        {/* Method: four signals -> five structural readings */}
+        <section className="rounded-2xl border border-[#C4D5EC] bg-white p-5 shadow-xs">
+          <h2 className="font-serif text-lg font-bold text-[#0E2F76]">
+            Method: four signals, five structural readings
+          </h2>
+          <p className="mt-2 max-w-[92ch] text-sm leading-relaxed text-[#475569] text-pretty">
+            Per pool, Titrate reads CoinGecko&apos;s latest 300-swap window and computes four
+            deterministic signals: <strong className="text-[#0E2F76]">wallet concentration</strong> (unique
+            signers + top-5 volume share), <strong className="text-[#0E2F76]">two-way churn</strong> (recycled
+            buy/sell symmetry), <strong className="text-[#0E2F76]">turnover</strong> (24h volume ÷ reserves,
+            guarded for dust pools), and <strong className="text-[#0E2F76]">CoinGecko is_anomalous artifact share</strong>.
+            Thresholds calibrated on real scans map these to five structural readings — ORGANIC-BROAD,
+            CONCENTRATED-FLOW, HIGH-CHURN-RECYCLED, ANOMALY-POLLUTED, INCOMPLETE. They measure structure, not intent.
+          </p>
+        </section>
+
         {/* Venue Leaderboard */}
         <VenueLeaderboard
           venues={census.venue_leaderboard}
@@ -411,7 +427,7 @@ export default function App() {
             </p>
           </div>
           <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[#475569] text-pretty">
-            {census.disclaimer} Two-way churn includes market makers, arbitrage routers, and split execution alongside cyclical flow.
+            Structural data signals, not trader intent — full scope boundaries in LIMITATIONS.md.
           </p>
         </footer>
       </main>

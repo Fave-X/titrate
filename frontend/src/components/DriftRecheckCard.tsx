@@ -76,6 +76,10 @@ export function DriftRecheckCard({ drift }: { drift: DriftBundle | null }) {
           </tbody>
         </table>
       </div>
+      <p className="mt-3 max-w-[92ch] text-sm leading-relaxed text-[#475569] text-pretty">
+        Drift reflects rotation in CoinGecko&apos;s 300-swap window: sparse pools can return INCOMPLETE on
+        live re-audit and readings can flip as the sample turns over. Disclosed, not hidden.
+      </p>
     </section>
   );
 }
