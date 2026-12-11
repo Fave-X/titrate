@@ -8,6 +8,7 @@
 - **Live App:** Deployed via Vercel (`/api/*` Python serverless proxy + Vite React SPA)
 - **Judge Tour (No API Keys):** `/judge` (inspects all 65 pools, 82 SHA-256 receipts, Ed25519 signature, 12h drift table, and 1200×675 PNG/SVG cards offline)
 - **Attribution:** **Data by CoinGecko API**
+- **Live App:** https://titrate-lab.vercel.app · **Judge Tour:** https://titrate-lab.vercel.app/judge · **Demo Video:** <add after recording> · **License:** MIT
 
 ---
 
