@@ -104,15 +104,6 @@ python recheck_drift.py
 
 ---
 
-## Built from 1 Dec 2026
-
-- **Phase 0 (`0d2c70c`)**: CoinGecko `megafilter` + `include_anomalous=true` + Solana `getTransaction` signer probes
-- **Phase 1 (`beb4da3`)**: Deterministic titration engine, 65-pool census (`82` SHA-256 receipts), offline verifier, server API proxy
-- **Phase 2 (`5e5f565`)**: Empirical quantile calibration, editorial UI, `DriftRecheckCard`, 1200×675 SVG/PNG media card exporter
-- **Phase 3**: Upgraded 5 data signals (`ORGANIC-BROAD`, `CONCENTRATED-FLOW`, `HIGH-CHURN-RECYCLED`, `ANOMALY-POLLUTED`, `INCOMPLETE`), pure-stdlib RFC 8032 Ed25519 attestation, 12h drift + `/trades/range` snapshot, CI, and judge launch docs
-
----
-
 ## License
 
 MIT License — see [LICENSE](LICENSE).  
