@@ -9,6 +9,8 @@
 - **Judge Tour (no API keys):** https://titrate-lab.vercel.app/judge — 65 pools, 82 SHA-256 receipts, Ed25519 signature, 12h drift table, 1200×675 PNG/SVG cards, all offline
 - **Attribution:** Data by CoinGecko API
 
+**Sample scope:** 65 Solana pools via CoinGecko's latest 300-swap window per pool (captured Dec 9, 2026). Non-organic = CONCENTRATED-FLOW or HIGH-CHURN-RECYCLED. Structural signals, not trader intent. See LIMITATIONS.md.
+
 ---
 
 ## Screenshots
