@@ -39,7 +39,7 @@ export function buildCensusCardSvg(census: CensusBundle): string {
   const venueRows = topVenues
     .map((v, idx) => {
       const y = 305 + idx * 54;
-      const barW = Math.max(12, Math.round((v.non_organic_vwap_pct / 100) * 320));
+      const barW = Math.min(220, Math.max(8, Math.round((v.non_organic_vwap_pct / 100) * 220)));
       const barColor =
         v.non_organic_vwap_pct >= 80
           ? "#C81E3A"
@@ -49,9 +49,9 @@ export function buildCensusCardSvg(census: CensusBundle): string {
       return `
         <text x="640" y="${y}" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0E2F76">${escXml(v.pool_dex)}</text>
         <text x="640" y="${y + 20}" font-family="Consolas, monospace" font-size="13" fill="#475569">${v.pool_count} pools · med ${v.median_unique_wallets}w · ${escXml(fmtCompactUsd(v.adjusted_h24_volume_usd))} adj</text>
-        <rect x="815" y="${y - 14}" width="320" height="14" rx="7" fill="#DCE8F6" />
+        <rect x="815" y="${y - 14}" width="220" height="14" rx="7" fill="#DCE8F6" />
         <rect x="815" y="${y - 14}" width="${barW}" height="14" rx="7" fill="${barColor}" />
-        <text x="1142" y="${y - 2}" text-anchor="end" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="${barColor}">${v.non_organic_vwap_pct.toFixed(1)}%</text>
+        <text x="1120" y="${y - 2}" text-anchor="end" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="${barColor}">${v.non_organic_vwap_pct.toFixed(1)}%</text>
       `;
     })
     .join("");
@@ -103,7 +103,7 @@ export function buildCensusCardSvg(census: CensusBundle): string {
   <text x="640" y="206" font-family="Consolas, monospace" font-size="13" fill="#475569">Ranked by VWAP non-organic % (&gt;= 3 pools floor)</text>
   <line x1="640" y1="226" x2="1120" y2="226" stroke="#C4D5EC" />
   <text x="640" y="256" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#475569">VENUE</text>
-  <text x="1142" y="256" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#475569">VWAP %</text>
+  <text x="1120" y="256" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#475569">VWAP %</text>
   ${venueRows}
 
   <line x1="56" y1="596" x2="1144" y2="596" stroke="#C4D5EC" stroke-width="1.5" />
@@ -121,6 +121,7 @@ export function buildPoolCardSvg(pool: PoolResult, receiptSha?: string): string 
       ? `Solana Slot #${pool.rpc_checks[0].slot} (${pool.rpc_checks[0].cg_equals_fee_payer ? "signer == tx_from" : "RPC checked"})`
       : "300-swap /trades?include_anomalous=true window";
   const shaNote = receiptSha ? `SHA-256 ${receiptSha.slice(0, 14)}…` : `${pool.receipt_ids.length} receipts`;
+  const reserveLabel = pool.reserve_usd > 0 ? fmtCompactUsd(pool.reserve_usd) : "unindexed ($0)";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
   <defs>
@@ -173,7 +174,7 @@ export function buildPoolCardSvg(pool: PoolResult, receiptSha?: string): string 
   <text x="1120" y="468" text-anchor="end" font-family="Consolas, monospace" font-size="22" font-weight="800" fill="${palette.fg}">${fmtPct(pool.top5_wallet_share_pct)}</text>
   <rect x="80" y="488" width="1040" height="22" rx="11" fill="#DCE8F6" />
   <rect x="80" y="488" width="${barW}" height="22" rx="11" fill="${palette.fg}" />
-  <text x="80" y="544" font-family="Consolas, monospace" font-size="14" fill="#475569">Top 1 wallet: ${fmtPct(pool.top1_wallet_share_pct)} · Reserves: ${escXml(fmtCompactUsd(pool.reserve_usd))} · ${escXml(rpcLine)}</text>
+  <text x="80" y="544" font-family="Consolas, monospace" font-size="14" fill="#475569">Top 1 wallet: ${fmtPct(pool.top1_wallet_share_pct)} · Reserves: ${escXml(reserveLabel)} · ${escXml(rpcLine)}</text>
 
   <line x1="56" y1="596" x2="1144" y2="596" stroke="#C4D5EC" stroke-width="1.5" />
   <text x="56" y="626" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0E2F76">Data by CoinGecko API</text>

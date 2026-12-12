@@ -13,6 +13,7 @@ interface ReceiptDrawerProps {
 export function ReceiptDrawer({ open, onClose, receipts, attestation }: ReceiptDrawerProps) {
   const [sourceFilter, setSourceFilter] = useState<"all" | "coingecko" | "solana_rpc">("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const visible = receipts.filter((r) => sourceFilter === "all" || r.source === sourceFilter);
 
@@ -47,15 +48,35 @@ export function ReceiptDrawer({ open, onClose, receipts, attestation }: ReceiptD
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#A9C0E0]/40 bg-white/15 px-3 py-1.5 text-xs font-semibold text-[#F4FEFF] hover:bg-white/25"
           >
             {copiedId === "cli" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            Copy CLI
+            {copiedId === "cli" ? "Copied!" : "Copy CLI"}
           </button>
         </div>
 
         {attestation && (
           <div className="rounded-xl border border-cyan-200 bg-cyan-50/70 p-3.5 text-xs text-[#0E7490]">
             <div className="font-bold">Ed25519 Census Attestation ({attestation.algorithm})</div>
-            <div className="mt-1 truncate font-mono">Public Key: {attestation.public_key_hex}</div>
-            <div className="truncate font-mono">Signature: {attestation.signature_hex}</div>
+            <div className="mt-1 flex items-center justify-between gap-2 font-mono">
+              <span className="truncate">Public Key: {attestation.public_key_hex}</span>
+              <button
+                type="button"
+                onClick={() => copyText("ed-pub", attestation.public_key_hex)}
+                aria-label="Copy Ed25519 public key"
+                className="shrink-0 text-[#0E7490] hover:text-[#0E2F76]"
+              >
+                {copiedId === "ed-pub" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              </button>
+            </div>
+            <div className="mt-1 flex items-center justify-between gap-2 font-mono">
+              <span className="truncate">Signature: {attestation.signature_hex}</span>
+              <button
+                type="button"
+                onClick={() => copyText("ed-sig", attestation.signature_hex)}
+                aria-label="Copy Ed25519 signature"
+                className="shrink-0 text-[#0E7490] hover:text-[#0E2F76]"
+              >
+                {copiedId === "ed-sig" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              </button>
+            </div>
           </div>
         )}
 
@@ -74,10 +95,21 @@ export function ReceiptDrawer({ open, onClose, receipts, attestation }: ReceiptD
               {src} ({src === "all" ? receipts.length : receipts.filter((r) => r.source === src).length})
             </button>
           ))}
+          {!showAll && visible.length > 40 && (
+            <div className="pt-2 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="rounded-lg border border-[#A9C0E0] bg-[#F4FEFF] px-4 py-1.5 text-xs font-semibold text-[#0E2F76] hover:bg-[#E6F1FB]"
+              >
+                Show all {visible.length} receipts
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="space-y-2.5">
-          {visible.slice(0, 60).map((rec) => (
+          {(showAll ? visible : visible.slice(0, 40)).map((rec) => (
             <div
               key={rec.id}
               className="rounded-xl border border-[#C4D5EC] bg-[#F4FEFF] p-3.5 text-xs"
@@ -106,6 +138,17 @@ export function ReceiptDrawer({ open, onClose, receipts, attestation }: ReceiptD
               </div>
             </div>
           ))}
+          {!showAll && visible.length > 40 && (
+            <div className="pt-2 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="rounded-lg border border-[#A9C0E0] bg-[#F4FEFF] px-4 py-1.5 text-xs font-semibold text-[#0E2F76] hover:bg-[#E6F1FB]"
+              >
+                Show all {visible.length} receipts
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </DialogShell>

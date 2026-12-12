@@ -63,6 +63,14 @@ export default function App() {
     fetchDriftRecheck().then((d) => setDrift(d));
   }, []);
 
+  useEffect(() => {
+    const onPopState = () => {
+      setIsJudgeRoute(window.location.pathname.startsWith("/judge"));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   const navigate = (toJudge: boolean) => {
     setIsJudgeRoute(toJudge);
     window.history.pushState({}, "", toJudge ? "/judge" : "/");
@@ -257,7 +265,7 @@ export default function App() {
                 SOLANA LONG-TAIL VOLUME AUTHENTICITY CENSUS · {census.generated_at.slice(0, 10)}
               </div>
               <h1 className="max-w-[26ch] font-serif text-3xl leading-tight font-bold tracking-tight text-balance text-[#0E2F76] sm:text-5xl">
-                <span className="font-mono text-[#C81E3A]">
+                <span className="font-sans font-extrabold tabular-nums tracking-tight text-[#C81E3A]">
                   {hl.non_organic_volume_share_pct.toFixed(1)}%
                 </span>{" "}
                 of sampled Solana long-tail volume is non-organic flow.

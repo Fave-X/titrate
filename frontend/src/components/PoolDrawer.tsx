@@ -77,7 +77,7 @@ export function PoolDrawer({ pool, receipts, onClose }: PoolDrawerProps) {
                 {fmtPct(pool.recycled_volume_pct)}
               </div>
               <div className="mt-0.5 font-mono text-xs text-[#C81E3A]">
-                Mean {fmtPct(pool.mean_wallet_churn_pct)} · Net {fmtPct(pool.net_flow_pct)}
+                Mean {fmtPct(pool.mean_wallet_churn_pct)} · Net {pool.sampled_trades > 0 ? fmtPct(pool.net_flow_pct) : "--"}
               </div>
             </div>
             <div className="rounded-xl border border-[#C4D5EC] bg-[#F4FEFF] p-3.5">
@@ -159,24 +159,32 @@ export function PoolDrawer({ pool, receipts, onClose }: PoolDrawerProps) {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E6F1FB]">
-                  {pool.top_wallets.map((w) => (
-                    <tr key={w.wallet}>
-                      <td className="px-3 py-2 font-mono text-[#0E2F76]">
-                        {shortAddr(w.wallet, 8, 6)}
-                      </td>
-                      <td className="px-3 py-2 text-right font-mono">{w.trade_count}</td>
-                      <td className="px-3 py-2 text-right font-mono">{fmtUsd(w.volume_usd)}</td>
-                      <td className="px-3 py-2 text-right font-mono text-[#475569]">
-                        {fmtUsd(w.buy_usd)} / {fmtUsd(w.sell_usd)}
-                      </td>
-                      <td className="px-3 py-2 text-right font-mono font-semibold text-[#C81E3A]">
-                        {fmtUsd(w.recycled_usd)}
-                      </td>
-                      <td className="px-3 py-2 text-right font-mono font-bold">
-                        {fmtPct(w.share_pct)}
+                  {pool.top_wallets.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="px-3 py-6 text-center text-xs text-[#475569]">
+                        No swaps captured in the current rolling window.
                       </td>
                     </tr>
-                  ))}
+                  ) : (
+                    pool.top_wallets.map((w) => (
+                      <tr key={w.wallet}>
+                        <td className="px-3 py-2 font-mono text-[#0E2F76]">
+                          {shortAddr(w.wallet, 8, 6)}
+                        </td>
+                        <td className="px-3 py-2 text-right font-mono">{w.trade_count}</td>
+                        <td className="px-3 py-2 text-right font-mono">{fmtUsd(w.volume_usd)}</td>
+                        <td className="px-3 py-2 text-right font-mono text-[#475569]">
+                          {fmtUsd(w.buy_usd)} / {fmtUsd(w.sell_usd)}
+                        </td>
+                        <td className="px-3 py-2 text-right font-mono font-semibold text-[#C81E3A]">
+                          {fmtUsd(w.recycled_usd)}
+                        </td>
+                        <td className="px-3 py-2 text-right font-mono font-bold">
+                          {fmtPct(w.share_pct)}
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>

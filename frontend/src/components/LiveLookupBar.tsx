@@ -6,16 +6,16 @@ import type { LiveTitrateResponse, PoolResult } from "@/types/titrate";
 
 const LIVE_SAMPLES = [
   {
-    label: "Poppy / SOL (11 wallets)",
-    address: "3P5HyiyUMdu6dXuwEPyZwJPsK57uSuHShdbgCdQtDvDf",
+    label: "SOL (live mint)",
+    address: "So11111111111111111111111111111111111111112",
   },
   {
-    label: "AU79 / SOL (95.7% artifact)",
-    address: "7cHQ9M2WHuWRkWL6T1XQgyikN7Y55fzgCE515j3U8Hq",
+    label: "BONK (live mint)",
+    address: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
   },
   {
-    label: "GRINDOOR / SOL (295 wallets)",
-    address: "ENvGx8fwtoimw6LpfJdc9YwQ2sN8TxfytqFPx7BX87o6",
+    label: "WIF (live mint)",
+    address: "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
   },
 ];
 

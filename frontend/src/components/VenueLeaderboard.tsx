@@ -20,7 +20,7 @@ export function VenueLeaderboard({
             DEX &amp; Venue Leaderboard (Ranked by Non-Organic VWAP Share)
           </h2>
           <p className="text-sm text-[#475569]">
-            Qualified venues require &gt;= 3 scored pools. Bars compare raw reported 24h volume vs. net-directional adjusted volume.
+            Qualified venues require &gt;= 3 scored pools. Bars compare raw reported 24h volume vs. net-directional adjusted volume. Click any venue row to filter the census table below.
           </p>
         </div>
         <span className="font-mono text-xs text-[#0E2F76]">Data by CoinGecko API</span>
@@ -57,8 +57,15 @@ export function VenueLeaderboard({
               return (
                 <tr
                   key={v.pool_dex}
+                  tabIndex={0}
                   onClick={() => onSelectDex(isSelected ? "ALL" : v.pool_dex)}
-                  className={`cursor-pointer transition-colors ${
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      onSelectDex(isSelected ? "ALL" : v.pool_dex);
+                    }
+                  }}
+                  className={`cursor-pointer transition-colors focus-visible:bg-[#E6F1FB] focus-visible:outline-none ${
                     isSelected ? "bg-[#E6F1FB]" : "hover:bg-[#F4FEFF]"
                   }`}
                 >

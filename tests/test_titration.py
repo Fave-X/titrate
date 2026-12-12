@@ -102,6 +102,13 @@ class TitrationEngineTests(unittest.TestCase):
         self.assertEqual(res["verdict"], "INCOMPLETE")
         self.assertEqual(res["authenticity_score"], 0.0)
 
+    def test_incomplete_zero_trades_has_zero_net_flow(self) -> None:
+        res = titrate_pool(_make_pool_meta("PoolEmpty", "pumpswap"), {"data": []})
+        self.assertEqual(res["verdict"], "INCOMPLETE")
+        self.assertEqual(res["authenticity_score"], 0.0)
+        self.assertEqual(res["net_flow_pct"], 0.0)
+        self.assertEqual(res["top_wallets"], [])
+
     def test_venue_leaderboard_vwap_ranking_and_min_pool_floor(self) -> None:
         broad = titrate_pool(_make_pool_meta("P1", "orca"), _make_trades([(f"W{i}", "buy", 100.0, False) for i in range(50)]))
         b2 = titrate_pool(_make_pool_meta("P2", "orca"), _make_trades([(f"W{i}", "buy", 100.0, False) for i in range(48)]))

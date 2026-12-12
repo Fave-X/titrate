@@ -223,7 +223,7 @@ def titrate_pool(
         if wallet_churn_ratios
         else 0.0
     )
-    net_flow_pct = round(max(0.0, 100.0 - recycled_pct), 2)
+    net_flow_pct = round(max(0.0, 100.0 - recycled_pct), 2) if total_vol > 0 else 0.0
 
     # Combined non-organic flow = symmetric churn + anomalous volume, capped at sampled total
     non_organic_vol = min(total_vol, recycled_total + anomalous_vol)

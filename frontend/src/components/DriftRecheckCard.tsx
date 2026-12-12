@@ -58,13 +58,17 @@ export function DriftRecheckCard({ drift }: { drift: DriftBundle | null }) {
                   <VerdictBadge verdict={r.live_signal} />
                 </td>
                 <td data-label="Wallets" className="px-3 py-2.5 text-right font-mono">
-                  {r.capture_wallets} → <strong>{r.live_wallets}</strong>{" "}
-                  <span className="text-[#475569]">
-                    ({r.delta_wallets >= 0 ? `+${r.delta_wallets}` : r.delta_wallets})
+                  <span>
+                    {r.capture_wallets} → <strong>{r.live_wallets}</strong>{" "}
+                    <span className="text-[#475569]">
+                      ({r.delta_wallets >= 0 ? `+${r.delta_wallets}` : r.delta_wallets})
+                    </span>
                   </span>
                 </td>
                 <td data-label="Non-Organic" className="px-3 py-2.5 text-right font-mono">
-                  {fmtPct(r.capture_non_organic_pct)} → <strong>{fmtPct(r.live_non_organic_pct)}</strong>
+                  <span>
+                    {fmtPct(r.capture_non_organic_pct)} → <strong>{fmtPct(r.live_non_organic_pct)}</strong>
+                  </span>
                 </td>
                 <td data-label="Fixed 60m Range" className="px-3.5 py-2.5 text-right font-mono text-[#475569]">
                   {r.fixed_60m
