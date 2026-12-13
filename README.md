@@ -10,7 +10,7 @@
 - **Demo Video:** https://youtu.be/J-T21i0yQw0
 - **Attribution:** Data by CoinGecko API
 
-**Sample scope:** 65 Solana pools via CoinGecko's latest 300-swap window per pool (captured Dec 9, 2026). Non-organic = CONCENTRATED-FLOW or HIGH-CHURN-RECYCLED. Structural signals, not trader intent. See LIMITATIONS.md.
+**Sample scope:** 65 Solana pools via CoinGecko's latest 300-swap window per pool (captured Dec 9, 2026). Non-organic volume = two-way recycled USD volume plus CoinGecko `is_anomalous` USD volume across the 300-swap window (including `ANOMALY-POLLUTED` pools; volume-level math, not a verdict-label filter). Structural signals, not trader intent. See [LIMITATIONS.md](LIMITATIONS.md).
 
 ---
 
@@ -104,6 +104,43 @@ python recheck_drift.py
 - [REPORT.md](REPORT.md) — Executive findings, empirical quantile calibration, DEX VWAP leaderboard, and 12h drift table
 - [LIMITATIONS.md](LIMITATIONS.md) — Explicit scope boundaries (`anomalous != wash`, 300-swap window vs 24h population, dust-reserve guard)
 - [FEEDBACK.md](FEEDBACK.md) — CoinGecko API DX notes with runnable `curl` repros & constructive feature requests
+
+---
+
+<details>
+<summary>Code Map, Claim-to-Code Proof & Settings</summary>
+
+### Code Map
+- [`api/`](api/index.py) — Vercel Python serverless entrypoint routing `/api/health`, `/api/census`, `/api/titrate`, and `/api/receipts`
+- [`engine/`](engine/titration.py) — Deterministic signal scorer (`titration.py`), CoinGecko client (`coingecko.py`), RFC 8032 Ed25519 signer (`ed25519.py`), and Solana RPC signer verifier (`solana_rpc.py`)
+- [`server/`](server/handlers.py) — Local Python stdlib HTTP proxy and static/API handlers (`api.py`, `handlers.py`)
+- [`frontend/`](frontend/src/lib/cardExporter.ts) — React + Vite + Tailwind UI and in-browser `1200×675` SVG/PNG media card exporter
+- [`snapshots/`](snapshots/full/census.full.json) — Committed 65-pool census bundle (`census.full.json`) and drift snapshots
+- [`evidence/`](evidence/) — Captured CoinGecko responses, receipts, and Solana RPC signer checks
+- [`tests/`](tests/) — Deterministic unit, verifier, Ed25519 cross-check, and server handler tests (`test_titration.py`, `test_verifier.py`, `test_server.py`)
+- [`docs/`](docs/img/01-census-hero.png) — README screenshots (`docs/img/`)
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — Automated Python test, offline census verification, and frontend build CI
+
+### Claim-to-Code Proof
+| README Claim | Verified Implementation |
+|---|---|
+| 4 deterministic signals & 5 calibrated verdicts (`non_organic_volume_usd`) | [`engine/titration.py`](engine/titration.py) |
+| Offline SHA-256 receipt + row-level recomputation verifier | [`verify_census.py`](verify_census.py) |
+| Pure-stdlib RFC 8032 Ed25519 fixture signing | [`engine/ed25519.py`](engine/ed25519.py) |
+| Server-side CoinGecko megafilter, `include_anomalous=true`, & token risk calls | [`engine/coingecko.py`](engine/coingecko.py) |
+| 12-hour capture-vs-live drift recheck | [`recheck_drift.py`](recheck_drift.py) |
+| Server-side serverless API proxy (no `VITE_` key exposure) | [`api/index.py`](api/index.py) |
+| Browser `1200×675` SVG + 2× PNG media card export | [`frontend/src/lib/cardExporter.ts`](frontend/src/lib/cardExporter.ts) |
+| Automated unit tests & CI pipeline | [`tests/`](tests/) · [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+
+### Settings (Environment Variables)
+| Variable | Requirement | Purpose |
+|---|---|---|
+| `COINGECKO_API_KEY` | Required for live audits | Server-side CoinGecko Pro/Analyst API key (optional for `/judge` & offline verification) |
+| `COINGECKO_BASE_URL` | Optional | Overrides default CoinGecko API v3 base URL |
+| `SOLANA_RPC_URL` | Optional | Overrides default Solana Mainnet-Beta JSON-RPC endpoint for `getTransaction` checks |
+
+</details>
 
 ---
 
